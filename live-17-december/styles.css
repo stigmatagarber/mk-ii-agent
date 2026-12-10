@@ -813,3 +813,34 @@ body, button, input, select, textarea { font-family: var(--f-body); }
   font-size: 13px;
 }
 .hero-player-box :focus-visible { outline-color: var(--lemon); }
+
+.hero-media-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.hero-media-actions .hero-video-open { margin: 0; }
+.hero-loop-pause {
+  flex: 0 0 58px;
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.hero-loop-pause[hidden] { display: block; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-loop-pause, .hero-loop-pause[hidden] { display: none; }
+}
+
+.hero-media-actions { position: relative; z-index: 6; flex-wrap: nowrap; }
+.hero-media-actions .hero-video-open { min-width: 0; white-space: normal; text-align: center; }
+.hero .sticker { pointer-events: none; }

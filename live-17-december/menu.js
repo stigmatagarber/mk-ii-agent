@@ -11,6 +11,7 @@ function closeModal() {
   document.body.style.overflow = '';
   activeModal = null;
   lastTrigger?.focus();
+  scheduleHeroLoop(0);
 }
 
 modalTriggers.forEach((trigger) => {
@@ -22,6 +23,7 @@ modalTriggers.forEach((trigger) => {
     closeModal();
     lastTrigger = trigger;
     activeModal = modal;
+    pauseHeroLoop();
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
@@ -107,3 +109,94 @@ if ('IntersectionObserver' in window) {
   }).observe(document.getElementById('tariffs'));
 }
 
+
+
+const heroLoopClips = [...document.querySelectorAll('.hero-vid video')];
+const heroLoopButton = document.querySelector('.hero-loop-pause');
+const heroLoopPreference = matchMedia('(prefers-reduced-motion: reduce)');
+let heroLoopIndex = 0;
+let heroLoopTimer;
+let heroLoopVisible = false;
+let heroLoopPaused = false;
+let heroLoopFailed = false;
+
+function pauseHeroLoop() {
+  clearTimeout(heroLoopTimer);
+  heroLoopClips.forEach((clip) => clip.pause());
+}
+
+function labelHeroLoop(paused) {
+  heroLoopButton.textContent = paused ? 'Пуск' : 'Пауза';
+  heroLoopButton.setAttribute('aria-label', paused ? 'Включить анимацию с Павлом' : 'Приостановить анимацию с Павлом');
+}
+
+function playHeroLoop() {
+  if (heroLoopPreference.matches || heroLoopPaused || heroLoopFailed || document.hidden || !heroLoopVisible || activeModal) return;
+  const clip = heroLoopClips[heroLoopIndex];
+  if (!clip.getAttribute('src')) clip.src = clip.dataset.src;
+  if (clip.ended) clip.currentTime = 0;
+  clip.muted = true;
+  clip.play().catch(() => {
+    if (document.hidden || !heroLoopVisible || heroLoopPreference.matches || heroLoopFailed || activeModal) return;
+    heroLoopPaused = true;
+    heroLoopButton.hidden = false;
+    labelHeroLoop(true);
+  });
+}
+
+function scheduleHeroLoop(delay) {
+  clearTimeout(heroLoopTimer);
+  heroLoopTimer = setTimeout(playHeroLoop, delay);
+}
+
+heroLoopClips.forEach((clip, index) => {
+  clip.addEventListener('playing', () => {
+    heroLoopClips.forEach((item) => item.classList.toggle('on', item === clip));
+    heroLoopButton.hidden = false;
+    labelHeroLoop(false);
+  });
+  clip.addEventListener('ended', () => {
+    heroLoopIndex = (index + 1) % heroLoopClips.length;
+    scheduleHeroLoop(3000);
+  });
+  clip.addEventListener('error', () => {
+    heroLoopFailed = true;
+    pauseHeroLoop();
+    heroLoopClips.forEach((item) => item.classList.remove('on'));
+    heroLoopButton.hidden = true;
+  });
+});
+
+heroLoopButton.addEventListener('click', () => {
+  heroLoopPaused = !heroLoopPaused;
+  labelHeroLoop(heroLoopPaused);
+  if (heroLoopPaused) pauseHeroLoop();
+  else playHeroLoop();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) pauseHeroLoop();
+  else scheduleHeroLoop(0);
+});
+
+heroLoopPreference.addEventListener('change', () => {
+  if (heroLoopPreference.matches) {
+    pauseHeroLoop();
+    heroLoopClips.forEach((clip) => clip.classList.remove('on'));
+    heroLoopButton.hidden = true;
+  } else {
+    heroLoopPaused = false;
+    scheduleHeroLoop(1500);
+  }
+});
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => {
+    heroLoopVisible = entry.isIntersecting;
+    if (heroLoopVisible) scheduleHeroLoop(1500);
+    else pauseHeroLoop();
+  }).observe(document.querySelector('.hero-vid'));
+} else {
+  heroLoopVisible = true;
+  scheduleHeroLoop(1500);
+}
