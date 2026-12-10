@@ -1,9 +1,10 @@
-const modalTriggers = document.querySelectorAll('a[href="#reg-free"], a[href="#reg-vip"]');
+const modalTriggers = document.querySelectorAll('a[href="#reg-free"], a[href="#reg-vip"], a[href="#hero-video"]');
 let activeModal = null;
 let lastTrigger = null;
 
 function closeModal() {
   if (!activeModal) return;
+  activeModal.querySelector('video')?.pause();
   activeModal.classList.remove('is-open');
   activeModal.setAttribute('aria-hidden', 'true');
   document.body.classList.remove('modal-open');
@@ -26,6 +27,14 @@ modalTriggers.forEach((trigger) => {
     document.body.classList.add('modal-open');
     document.body.style.overflow = 'hidden';
     modal.querySelector('.modal-x').focus();
+    const video = modal.querySelector('video');
+    if (video) {
+      if (!video.getAttribute('src')) video.src = video.dataset.src;
+      if (video.ended) video.currentTime = 0;
+      video.play().catch(() => {
+        // Native controls allow playback when the browser requires a second click.
+      });
+    }
   });
 });
 
@@ -43,7 +52,7 @@ document.addEventListener('keydown', (event) => {
     }
   }
   if (event.key === 'Tab' && activeModal) {
-    const controls = [...activeModal.querySelectorAll('button, a[href], input, select, textarea, iframe')]
+    const controls = [...activeModal.querySelectorAll('button, a[href], input, select, textarea, iframe, video[controls]')]
       .filter((element) => !element.disabled && element.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];
@@ -97,3 +106,4 @@ if ('IntersectionObserver' in window) {
     paintDock();
   }).observe(document.getElementById('tariffs'));
 }
+

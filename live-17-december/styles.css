@@ -768,3 +768,48 @@ body.modal-open .vw,body.modal-open .dock{visibility:hidden}
   .top .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
   .hero .ctas, .access .ctas { margin-top: 28px; }
 }
+
+/* Match the reference typography and keep its font files available early. */
+:root {
+  --f-display: "Oranienbaum", Georgia, serif;
+  --f-accent: "Playfair Display", Georgia, serif;
+  --f-body: "Onest", Arial, sans-serif;
+}
+body, button, input, select, textarea { font-family: var(--f-body); }
+.disp, .h2, .plan .pname, .modal-title { font-family: var(--f-display); font-weight: 400; }
+.disp em, .h2 em, .plan .pname em { font-family: var(--f-accent); font-style: italic; font-weight: 400; }
+.hero-video-open {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  margin: 16px 0 0 auto;
+  padding-inline: 20px;
+  font-size: 15px;
+}
+.hero-player-box {
+  width: min(1100px, calc(100vw - 32px));
+  max-width: 1100px;
+  padding: clamp(18px, 3vw, 28px);
+  background: var(--char);
+  color: var(--white);
+}
+.hero-player-box .modal-title { margin-bottom: 20px; }
+.hero-player-box video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 220px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #171716;
+  border-radius: 12px;
+}
+.hero-video-source {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--white);
+  font-size: 13px;
+}
+.hero-player-box :focus-visible { outline-color: var(--lemon); }

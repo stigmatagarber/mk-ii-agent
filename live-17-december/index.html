@@ -16,8 +16,11 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="assets/logo.png">
     <link rel="apple-touch-icon" href="assets/logo.png">
-    <link rel="stylesheet" href="styles.css?v=spacing-3">
-  </head>
+    <link rel="stylesheet" href="styles.css?v=video-4">
+  <link rel="preload" href="assets/oranienbaum.woff" as="font" type="font/woff" crossorigin="anonymous">
+<link rel="preload" href="assets/playfair-italic.woff" as="font" type="font/woff" crossorigin="anonymous">
+<link rel="preload" href="assets/onest.woff" as="font" type="font/woff" crossorigin="anonymous">
+</head>
   <body>
     <header class="top">
       <div class="wrap">
@@ -91,7 +94,7 @@
             <div class="hero-vid">
               <img src="assets/hero.jpg" alt="Павел Лебедев с ноутбуком" width="720" height="918">
             </div>
-            <div class="sticker st-1">
+            <a class="btn btn-ghost hero-video-open" href="#hero-video" aria-haspopup="dialog" aria-controls="hero-video">Смотреть видео с Павлом</a><div class="sticker st-1">
               <span class="hand">на ваших задачах</span>
               <svg width="70" height="44" viewbox="0 0 70 44">
                 <path d="M6 6 C 22 30, 40 38, 62 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
@@ -349,7 +352,13 @@
           </div>
         </div>
       </section>
-    </main>
+    <div class="modal" id="hero-video" role="dialog" aria-modal="true" aria-labelledby="hero-video-title" aria-hidden="true">
+<div class="modal-bg" data-close-registration></div>
+<div class="modal-box hero-player-box">
+<button class="modal-x" type="button" data-close-registration aria-label="Закрыть видео">×</button><h2 class="modal-title" id="hero-video-title">Видео с Павлом</h2>
+<video controls playsinline preload="none" data-src="assets/pavel-workshop.mp4" poster="assets/hero.jpg" aria-label="Видео с Павлом" tabindex="0"></video><a class="hero-video-source" href="assets/pavel-workshop.mp4" target="_blank" rel="noopener">Открыть видео в отдельной вкладке</a>
+</div>
+</div></main>
     <footer class="foot">
       <div class="wrap">
         <div class="foot-grid">
@@ -434,6 +443,6 @@
     <div class="dock" id="dock">
       <a class="btn btn-lemon" href="#reg-free">Участвовать бесплатно</a>
     </div>
-    <script src="menu.js?v=spacing-3" defer></script>
+    <script src="menu.js?v=video-4" defer></script>
   </body>
 </html>
