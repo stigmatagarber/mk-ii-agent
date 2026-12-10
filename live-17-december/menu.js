@@ -72,7 +72,22 @@ const dock = document.getElementById('dock');
 if ('IntersectionObserver' in window) {
   let heroOut = false;
   let atTickets = false;
-  const paintDock = () => dock.classList.toggle('on', heroOut && !atTickets);
+  const visibleActions = new Set();
+  const paintDock = () => {
+    const visible = heroOut && !atTickets && visibleActions.size === 0;
+    dock.classList.toggle('on', visible);
+    document.body.classList.toggle('dock-on', visible);
+  };
+  const actionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visibleActions.add(entry.target);
+      else visibleActions.delete(entry.target);
+    });
+    paintDock();
+  }, { rootMargin: '0px 0px 80px 0px' });
+  document.querySelectorAll('main .ctas, .plan .btn').forEach((action) => {
+    actionObserver.observe(action);
+  });
   new IntersectionObserver(([entry]) => {
     heroOut = !entry.isIntersecting;
     paintDock();
