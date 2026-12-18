@@ -1,0 +1,706 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Путь в ИИ: как передать рутину нейросетям в 2027 году · iiuniversitet</title><meta name="description" content="Мастер-класс Павла Лебедева. Из трёх таблиц в повторяемый отчёт с ChatGPT и Codex."><meta property="og:title" content="Путь в ИИ: как передать рутину нейросетям в 2027 году"><meta property="og:image" content="https://iiuniversitet.ru/mk/claude/img/hero.jpg"><link rel="icon" href="https://iiuniversitet.ru/mk/claude/img/logo.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&amp;family=Playfair+Display:ital,wght@1,400;1,500&amp;family=Onest:wght@400;500;600;700;800&amp;family=Caveat:wght@500;600&amp;display=swap"><style>
+/* Страница курса «Claude на максималках», вариант 2 — на дизайн-системе «Журнал» (21.10.2026).
+   Тексты — те же, что на /kurs/claude/ (версия 3 от 20.10.2026). Стиль — образец Павла: журнальная лента.
+   Видео первого экрана переехало в окошко слева внизу (как на raytsystem.ru/launch). */
+/* Дизайн-система «Журнал» — токены.
+   Журнальная лента: холодный светло-серый фон, белые и угольные плитки слоями,
+   узкая антиква капсом в заголовках, курсивное слово-акцент, рукописные пометки со стрелками.
+   Лимонный — только то, на что нажимают, и маркер под главной мыслью.
+   Источник стиля — образец Павла (артефакт 6BL7gx5L119tGdFtoHvU8s), 21.10.2026. */
+:root{
+  /* цвет: фоны слоями */
+  --paper:#EBEDEC;        /* фон страницы, холодный светло-серый */
+  --white:#F8F7F5;        /* белые плитки и секции */
+  --char:#292929;         /* угольные секции */
+  --char-2:#333332;       /* плитки на угольной секции (тарифы) */
+  --sheet:#FBFBF9;        /* лист письма, постер */
+
+  /* цвет: текст и линии */
+  --ink:#171716;          /* основной текст */
+  --mute:#676966;         /* второстепенный текст на светлом, 4.7:1 на --paper */
+  --line:#D3D6D4;         /* тонкие линии и обводки */
+  --on-char:#F3F2EF;      /* текст на угольном */
+  --on-char-mute:#A9AAA6; /* второстепенный текст на угольном, 6.2:1 */
+  --line-on-char:rgba(255,255,255,.14);
+
+  /* цвет: акценты */
+  --lemon:#F6EEA0;        /* кнопки, маркер, цифры на угольном */
+  --lemon-2:#EFE37C;      /* наведение на лимонное */
+  --beige:#B9A385;        /* точки, пунктир, рукописные пометки крупно — цвет пиджака */
+  --beige-ink:#857154;    /* номера уроков и мелкие акценты текстом на светлом: 4.0:1, только от 19px */
+  --ok:#5BA36B;           /* точка «идёт набор» в бейдже */
+
+  /* шрифты */
+  --f-display:"Oranienbaum","Playfair Display",Georgia,serif;   /* заголовки капсом */
+  --f-accent:"Playfair Display",Georgia,serif;                  /* курсивное слово-акцент, номера */
+  --f-body:"Onest","Segoe UI",Arial,sans-serif;                 /* текст, кнопки, цифры цен */
+  --f-hand:"Caveat","Segoe Print",cursive;                      /* рукописные пометки */
+  --fonts-url:"https://fonts.googleapis.com/css2?family=Oranienbaum&family=Playfair+Display:ital,wght@1,400;1,500&family=Onest:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap";
+
+  /* шкала текста */
+  --fs-disp:clamp(66px,10.4vw,140px);   /* название курса на первом экране */
+  --fs-h2:clamp(38px,5.6vw,72px);       /* заголовок секции */
+  --fs-h2-s:clamp(34px,4.4vw,56px);     /* заголовок в две колонки */
+  --fs-h1:clamp(23px,2.35vw,31px);      /* подзаголовок первого экрана, Onest 700 */
+  --fs-lead:clamp(18px,1.6vw,21px);
+  --fs-body:17px;
+  --fs-card:15.5px;                     /* текст в карточках */
+  --fs-small:14px;
+  --fs-eyebrow:13px;                    /* надзаголовок капсом, разрядка .14em */
+
+  /* сетка и отступы */
+  --wrap:1180px;
+  --gut:clamp(16px,4vw,40px);
+  --sec:clamp(64px,9vw,120px);          /* отступ секции сверху и снизу */
+  --gap:16px;                           /* между плитками */
+  --gap-col:clamp(28px,5vw,72px);       /* между колонками */
+
+  /* скругления */
+  --r:22px;                             /* плитки, окна, фото */
+  --r-s:14px;                           /* вложенные блоки */
+  --r-paper:4px;                        /* лист и постер — почти прямые */
+  --r-pill:999px;                       /* кнопки, бейджи, поля */
+
+  /* тени */
+  --sh-btn:0 1px 0 rgba(0,0,0,.08),0 10px 24px -12px rgba(120,110,20,.55);
+  --sh-win:0 30px 60px -36px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.05);
+  --sh-paper:0 30px 50px -34px rgba(0,0,0,.45);
+  --sh-pop:0 24px 48px -18px rgba(0,0,0,.45);
+
+  /* высоты */
+  --h-btn:56px;
+  --h-btn-s:44px;
+  --h-top:68px;
+  color-scheme:light;
+}
+/* Дизайн-система «Журнал» — компоненты. Подключать после tokens.css.
+   Каждый блок — самостоятельный компонент; страница добавляет только раскладку своих секций. */
+
+/* ---------- основа ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--h-top) + 12px);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.bg-char :focus-visible{outline-color:var(--lemon)}
+h1,h2,h3,p,figure,blockquote{margin:0}
+
+/* ---------- сетка и фоны секций ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding-inline:max(var(--gut),env(safe-area-inset-left,0px)) max(var(--gut),env(safe-area-inset-right,0px))}
+.sec{padding-block:var(--sec)}
+.bg-white{background:var(--white)}
+.bg-char{background:var(--char);color:var(--on-char)}
+.bg-char .mute{color:var(--on-char-mute)}
+.cols{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--gap-col);align-items:center}
+.cols>*{min-width:0}
+.cols--top{align-items:start}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.grid-2,.grid-3,.grid-4{display:grid;gap:var(--gap)}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.grid-2{grid-template-columns:1fr}}
+@media (max-width:560px){.grid-3,.grid-4{grid-template-columns:1fr}}
+
+/* ---------- типографика ---------- */
+.eyebrow{font:600 var(--fs-eyebrow)/1.3 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 18px}
+.bg-char .eyebrow{color:var(--on-char-mute)}
+.h2{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:var(--fs-h2);line-height:.98;letter-spacing:-.005em;margin:0 0 22px;text-wrap:balance}
+.h2--s{font-size:var(--fs-h2-s)}
+.h2 em,.disp em{font-family:var(--f-accent);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.bg-char .h2 em{color:var(--lemon)}
+.lead{font-size:var(--fs-lead);line-height:1.5;max-width:62ch}
+.mute{color:var(--mute)}
+.hand{font-family:var(--f-hand);font-weight:500;line-height:1.05}
+.mark{background:linear-gradient(transparent 52%,var(--lemon) 52%,var(--lemon) 92%,transparent 92%);padding:0 .1em}
+.head{margin-bottom:clamp(36px,5vw,56px)}
+.head .lead{margin-top:6px}
+.note{font-size:var(--fs-small);color:var(--mute)}
+.bg-char .note{color:var(--on-char-mute)}
+.note a,.lead a{text-underline-offset:3px}
+.nowrap{white-space:nowrap}
+
+/* ---------- кнопки ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--h-btn);padding:0 30px;border-radius:var(--r-pill);font:700 17px/1 var(--f-body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;white-space:nowrap;color:inherit;background:none}
+.btn-lemon{background:var(--lemon);color:var(--ink);box-shadow:var(--sh-btn)}
+.btn-lemon:hover{background:var(--lemon-2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn-ghost:hover{background:rgba(0,0,0,.05)}
+.bg-char .btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:var(--white)}
+.btn-dark:hover{background:#000}
+.btn-sm{min-height:var(--h-btn-s);padding:0 20px;font-size:15px}
+.btn-full{width:100%}
+.btn .arr{font-family:var(--f-accent);font-style:italic;font-size:20px;margin-top:-2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (max-width:520px){.ctas--stack .btn{width:100%}}
+
+/* ---------- бейдж, чипы, отметки ---------- */
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--white);border-radius:var(--r-pill);padding:8px 16px 8px 10px;font-size:14px;font-weight:500;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(91,163,107,.18)}
+.chip{display:inline-block;font:700 11.5px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:var(--r-pill);white-space:nowrap;background:var(--paper);color:var(--ink)}
+.chip--lemon{background:var(--lemon)}
+.chip--ink{background:var(--ink);color:var(--white)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;margin:0;padding:0;list-style:none}
+.tags li{padding:6px 12px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;line-height:1.2;white-space:nowrap}
+.checks{display:grid;gap:10px 22px;margin:0;padding:0;list-style:none}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35;font-weight:500}
+.checks li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.4' fill='none' stroke='%23F6EEA0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.dashes{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.dashes li{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:var(--fs-card);line-height:1.45}
+.dashes li::before{content:"";width:16px;height:2px;background:var(--ink);margin-top:11px}
+.bg-char .dashes li::before{background:var(--lemon)}
+
+/* ---------- шапка ---------- */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(235,237,236,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:var(--h-top)}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;min-width:0}
+.logo b{font:800 19px/1 var(--f-body);letter-spacing:-.02em}
+.logo span{font-size:13px;color:var(--mute);white-space:nowrap}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;opacity:.8}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.top .btn{min-height:var(--h-btn-s);padding:0 20px;font-size:15px}
+@media (max-width:900px){.nav{display:none}.logo span{display:none}}
+@media (max-width:420px){.top .btn{padding:0 16px;font-size:14px}}
+
+/* ---------- заглавие: название крупной антиквой, курсивная строка под ним ---------- */
+.disp{font-family:var(--f-display);text-transform:uppercase;font-weight:400;font-size:var(--fs-disp);line-height:.86;letter-spacing:-.01em}
+.disp em{display:block;font-size:.5em;line-height:1.05;margin-top:.06em;white-space:nowrap}
+@media (max-width:520px){.disp{font-size:clamp(60px,19vw,86px)}}
+
+/* ---------- рукописная пометка со стрелкой ---------- */
+.sticker{position:absolute;z-index:3}
+.sticker .hand{font-size:clamp(22px,2.1vw,27px);display:block}
+.sticker svg{display:block;overflow:visible;color:var(--ink)}
+.price-tag{position:absolute;z-index:4;background:var(--lemon);border-radius:var(--r-pill);padding:12px 20px;font-weight:700;font-size:15px;transform:rotate(-4deg);box-shadow:0 12px 26px -14px rgba(0,0,0,.4);white-space:nowrap}
+
+/* ---------- телефон ---------- */
+.phone{position:relative;margin:0 auto;width:min(54%,290px);aspect-ratio:9/18.6;border-radius:46px;background:#111;padding:9px;box-shadow:0 40px 60px -30px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.2);transform:rotate(2.5deg)}
+.phone .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--white)}
+.phone .isl{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#0c0c0c;z-index:2}
+.phone .rec{position:absolute;left:14px;bottom:16px;right:14px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(248,247,245,.94);border-radius:16px;padding:10px 12px;font-size:12.5px;line-height:1.25;font-weight:600;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
+.phone .rec b{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.phone .rec i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lemon);display:grid;place-items:center;font-style:normal;font-size:12px}
+
+/* ---------- окно чата ---------- */
+.win{background:var(--white);color:var(--ink);border-radius:var(--r);box-shadow:var(--sh-win);overflow:hidden;min-width:0}
+.win-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);font-weight:500}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#D7D9D7}
+.win-bar span{margin-left:10px}
+.win-body{padding:clamp(18px,2.6vw,30px);display:grid;gap:16px}
+.win-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px clamp(18px,2.6vw,30px);border-top:1px solid var(--line);background:var(--paper)}
+.msg{max-width:88%;border-radius:20px;padding:14px 18px;font-size:16px;line-height:1.5}
+.msg small{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;opacity:.6}
+.msg.me{justify-self:end;background:var(--char);color:var(--on-char);border-bottom-right-radius:6px}
+.msg.ai{background:var(--paper);border-bottom-left-radius:6px}
+.ptext{margin:0;font:400 15.5px/1.55 var(--f-body);background:var(--paper);border-radius:var(--r-s);padding:16px 18px;white-space:pre-wrap;max-height:320px;overflow:auto}
+.copied{font-size:var(--fs-small);color:var(--mute)}
+
+/* ---------- плитки ---------- */
+.card{background:var(--white);border-radius:var(--r);padding:clamp(24px,3vw,36px);min-width:0}
+.bg-white .card{background:var(--paper)}
+.card h3{font:700 22px/1.25 var(--f-body);letter-spacing:-.01em;margin:0 0 12px}
+.card p{margin:0}
+.card p+p{margin-top:10px}
+.card .tagline{font-family:var(--f-hand);font-size:26px;color:var(--beige);margin:0 0 6px;display:block;line-height:1}
+.outline{display:flex;gap:18px;align-items:flex-start;padding:22px clamp(22px,3vw,36px);border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line)}
+.bg-char .outline{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.outline>b{flex:none;font:700 15px/1.5 var(--f-body)}
+.outline p{margin:0}
+@media (max-width:600px){.outline{flex-direction:column;gap:6px}}
+
+/* ---------- реплика-плитка (уголок как у сообщения) ---------- */
+.bubble{position:relative;background:var(--paper);border-radius:22px 22px 22px 6px;padding:22px 24px;min-width:0}
+.bg-white .bubble{background:var(--paper)}
+.bubbles>.bubble:nth-child(3n+2){transform:translateY(14px)}
+@media (max-width:900px){.bubbles>.bubble:nth-child(3n+2){transform:none}}
+
+/* ---------- цифры на угольном ---------- */
+.stats{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1px;background:var(--line-on-char);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--char);padding:clamp(22px,3vw,34px);min-width:0}
+.stat .num{font-family:var(--f-display);font-size:clamp(46px,5.4vw,76px);line-height:.9;color:var(--lemon);text-transform:uppercase;white-space:nowrap}
+.stat p{margin:14px 0 0;font-size:16px;line-height:1.45}
+.stat small{display:block;margin-top:10px;font-size:13px;color:var(--on-char-mute)}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+
+/* ---------- постер: лист с перечнем, чуть повёрнут ---------- */
+.poster{position:relative;background:var(--white);padding:clamp(26px,3.4vw,44px);border-radius:6px;box-shadow:var(--sh-paper);transform:rotate(-1.2deg);min-width:0}
+.poster::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(0,0,0,.035) 41%,rgba(255,255,255,0) 60%);pointer-events:none}
+.poster .ver{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;background:var(--lemon);padding:6px 12px;border-radius:var(--r-pill);margin-bottom:18px}
+.poster ol,.poster ul{list-style:none;padding:0;margin:0;display:grid}
+.poster li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:14px 0;border-top:1px solid var(--line);font-size:16.5px;line-height:1.45}
+.poster li:first-child{border-top:0}
+.poster li b{font:italic 500 19px/1.3 var(--f-accent);color:var(--beige-ink)}
+
+/* ---------- результат-документ ---------- */
+.out{background:var(--white);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.bg-white .out{background:var(--paper)}
+.out .ico{width:54px;height:66px;border-radius:6px;background:var(--paper);position:relative;box-shadow:inset 0 0 0 1.5px var(--line)}
+.bg-white .out .ico{background:var(--white)}
+.out .ico::before,.out .ico::after{content:"";position:absolute;left:10px;right:10px;height:3px;border-radius:2px;background:var(--line)}
+.out .ico::before{top:16px;box-shadow:0 9px 0 var(--line),0 18px 0 var(--line)}
+.out .ico::after{bottom:12px;right:22px;background:var(--lemon);height:8px}
+.out h3{font:700 19px/1.3 var(--f-body);margin:6px 0 0}
+.out p{margin:0;font-size:var(--fs-card);color:var(--mute)}
+
+/* ---------- уроки: номер курсивом, линия сверху ---------- */
+.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+@media (max-width:820px){.prog{grid-template-columns:1fr}}
+.lesson{display:grid;grid-template-columns:58px 1fr;gap:14px;padding:22px 0;border-top:1px solid var(--line);min-width:0}
+.lesson .n{font:italic 400 34px/1 var(--f-accent);color:var(--beige-ink)}
+.lesson h3{font:700 18.5px/1.3 var(--f-body);margin:2px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lesson p{margin:0;font-size:var(--fs-card);color:var(--mute)}
+.lesson--bonus .n{font-family:var(--f-display);font-style:normal}
+
+/* ---------- шаги с номером в кружке ---------- */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;font-size:var(--fs-body);counter-increment:s}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;display:grid;place-items:center;font:italic 500 18px/1 var(--f-accent)}
+.steps b{display:block;font-weight:700}
+
+/* ---------- остановки пути: плитки по времени ---------- */
+.stop{position:relative;padding:26px 24px 28px;border-radius:var(--r);background:var(--paper);min-width:0}
+.stop .when{font-family:var(--f-display);text-transform:uppercase;font-size:30px;line-height:1;margin-bottom:12px}
+.stop p{margin:0;font-size:16px}
+.stop--dark{background:var(--char);color:var(--on-char)}
+.stop--dark .when{color:var(--lemon)}
+.stop .dot{display:block;width:12px;height:12px;border-radius:50%;background:var(--beige);margin-bottom:16px}
+
+/* ---------- таблица «было — стало» ---------- */
+.big-num{font-family:var(--f-display);font-size:clamp(110px,15vw,200px);line-height:.78;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctable{background:var(--white);color:var(--ink);border-radius:var(--r);overflow:hidden}
+.crow{display:grid;grid-template-columns:1.25fr 1.6fr .75fr .85fr;gap:16px;padding:18px 26px;border-top:1px solid var(--line);align-items:center;min-width:0}
+.crow:first-child{border-top:0;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding-block:16px}
+.crow .who{font-weight:600;line-height:1.35}
+.crow .task{font-size:var(--fs-card);color:var(--mute);line-height:1.4}
+.crow .was{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35);font-variant-numeric:tabular-nums}
+.crow .now{font-family:var(--f-display);font-size:26px;line-height:1.05;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.crow .now span{background:var(--lemon);padding:2px 8px 0;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:760px){
+  .crow:first-child{display:none}
+  .crow{grid-template-columns:1fr auto;grid-template-areas:"who who" "task task" "was now";gap:8px 14px;padding:20px}
+  .crow .who{grid-area:who}.crow .task{grid-area:task}.crow .was{grid-area:was;align-self:center}.crow .now{grid-area:now;justify-self:end;text-align:right}
+}
+
+/* ---------- цитата ---------- */
+.quiet{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;padding:26px clamp(22px,3vw,36px);border-radius:var(--r);box-shadow:inset 0 0 0 1.5px var(--line)}
+.quiet .q{font:italic 400 72px/1 var(--f-accent);color:var(--beige);margin-top:-8px}
+.quiet blockquote{margin:0 0 8px;font:italic 400 clamp(20px,2vw,24px)/1.4 var(--f-accent)}
+.quiet p{margin:0;font-size:var(--fs-card)}
+@media (max-width:560px){.quiet{grid-template-columns:1fr;gap:4px}}
+
+/* ---------- лимонный круг с цифрой ---------- */
+.ring{background:var(--lemon);border-radius:50%;aspect-ratio:1;max-width:340px;width:100%;margin:0 auto;display:grid;place-content:center;text-align:center;padding:40px;color:var(--ink)}
+.ring .num{font-family:var(--f-display);font-size:clamp(70px,8vw,104px);line-height:.85}
+.ring p{margin:12px auto 10px;font-size:var(--fs-card);line-height:1.4;max-width:22ch}
+.ring small{font-size:12.5px;opacity:.75}
+
+/* ---------- фото с рукописной подписью ---------- */
+.photo{position:relative;border-radius:var(--r);overflow:hidden;background:#3a3a3a;min-width:0}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo .ph-note{position:absolute;left:18px;bottom:16px;right:18px;color:#fff;font-family:var(--f-hand);font-size:clamp(24px,2.4vw,30px);line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+
+/* ---------- калькулятор ---------- */
+.field label{display:block;font-weight:600;font-size:16px;margin-bottom:10px}
+.field+.field{margin-top:28px}
+.field .row{display:flex;align-items:center;gap:16px}
+.field input[type=range]{flex:1;min-width:0;accent-color:var(--ink);height:28px}
+.field output{flex:none;min-width:96px;text-align:right;font-family:var(--f-display);font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.field small{display:block;margin-top:8px;font-size:var(--fs-small);color:var(--mute)}
+.res{background:var(--char);color:var(--on-char);border-radius:var(--r);padding:clamp(24px,3vw,36px);display:grid;gap:18px;min-width:0;align-content:start}
+.res .line{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-bottom:1px solid var(--line-on-char);padding-bottom:14px}
+.res .line span{color:var(--on-char-mute);font-size:var(--fs-card)}
+.res .line b{font-family:var(--f-display);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1;color:var(--lemon);white-space:nowrap;font-variant-numeric:tabular-nums}
+.res p{margin:0;color:var(--on-char-mute);font-size:var(--fs-card);line-height:1.5}
+.res p b{color:var(--on-char)}
+
+/* ---------- тарифы ---------- */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+.plan{position:relative;background:var(--char-2);color:var(--on-char);border-radius:var(--r);padding:clamp(26px,3vw,36px);display:flex;flex-direction:column;min-width:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.plan--hit{background:var(--white);color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.plan .pname{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(32px,3vw,40px);line-height:1;margin:0 0 14px}
+.plan .pname em{font-family:var(--f-accent);text-transform:none}
+.plan .pfor{font-size:15px;line-height:1.45;color:var(--on-char-mute);margin:0 0 20px}
+.plan--hit .pfor{color:var(--mute)}
+.plan .price{font:800 clamp(32px,3vw,40px)/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.plan .price s{font-size:16px;font-weight:500;color:var(--on-char-mute);letter-spacing:0}
+.plan--hit .price s{color:var(--mute)}
+.plan .also{font-weight:600;font-size:15px;margin:22px 0 -10px}
+.plan .dashes{margin:24px 0 28px;flex:1;align-content:start}
+.plan--hit .dashes li::before{background:var(--ink)}
+.plan .btn{width:100%}
+.plan:not(.plan--hit) .btn{background:transparent;color:var(--on-char);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.plan:not(.plan--hit) .btn:hover{background:rgba(255,255,255,.08)}
+.plan .after{margin-top:10px;text-align:center;font-size:13.5px;color:var(--on-char-mute)}
+.plan--hit .after{color:var(--mute)}
+.plan .flag{position:absolute;top:-16px;right:24px;background:var(--lemon);color:var(--ink);border-radius:var(--r-pill);padding:9px 16px;font-weight:700;font-size:14px;transform:rotate(-4deg)}
+
+/* ---------- лист письма ---------- */
+.sheet{position:relative;background:var(--sheet) repeating-linear-gradient(0deg,transparent 0 27px,#E3E7EA 27px 28px);padding:clamp(26px,3.6vw,44px);padding-left:clamp(40px,5vw,64px);border-radius:var(--r-paper);box-shadow:var(--sh-paper);transform:rotate(1deg);font-size:16px;line-height:28px;min-width:0}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:clamp(24px,3.4vw,44px);width:1.5px;background:#EBC3BC}
+.sheet p{margin:0 0 14px}
+.sheet .subj{font-weight:700}
+.sheet .blank{background:var(--lemon);padding:0 4px;border-radius:3px}
+
+/* ---------- вопросы ---------- */
+.faq{max-width:880px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font:600 clamp(17px,1.6vw,19.5px)/1.35 var(--f-body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:40px;height:40px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font:400 26px/1 var(--f-body);transition:transform .2s}
+.bg-white .faq summary::after{background:var(--paper)}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--lemon)}
+.faq .ans{padding:0 56px 24px 0;max-width:72ch}
+.faq .ans p{margin:0}
+.faq .ans a{text-underline-offset:3px}
+@media (max-width:560px){.faq .ans{padding-right:0}}
+
+/* ---------- финал: фото во всю ширину ---------- */
+.final{position:relative;padding:0;background:var(--char);color:#fff;overflow:hidden}
+.final .bgimg{position:absolute;inset:0}
+.final .bgimg img{width:100%;height:100%;object-fit:cover}
+.final .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,20,19,.88) 0%,rgba(20,20,19,.64) 46%,rgba(20,20,19,.12) 80%)}
+.final .wrap{position:relative;padding-block:clamp(80px,11vw,150px)}
+.final .h2{max-width:13ch;color:#fff}
+.final .h2 em{color:var(--lemon)}
+.final .lead{color:rgba(255,255,255,.85);margin-bottom:32px;max-width:44ch}
+@media (max-width:760px){.final .bgimg::after{background:linear-gradient(180deg,rgba(20,20,19,.25) 0%,rgba(20,20,19,.82) 55%,rgba(20,20,19,.94) 100%)}.final .wrap{padding-top:300px}}
+
+/* ---------- подвал ---------- */
+.foot{padding-block:56px 120px;font-size:14px;color:var(--mute)}
+.foot .made{font-family:var(--f-hand);font-size:26px;color:var(--ink);margin:0 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px)}
+.foot-grid>*{min-width:0}
+.foot h3{font:700 14px/1.3 var(--f-body);color:var(--ink);margin:0 0 12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none}
+.foot a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.foot .req{font-size:12.5px;line-height:1.6}
+.foot .flex{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;margin-top:36px}
+.linkbtn{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-grid>:first-child{grid-column:1/-1}}
+@media (max-width:480px){.foot-grid{grid-template-columns:1fr}}
+
+/* ---------- нижняя кнопка на телефоне ---------- */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(235,237,236,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(0,0,0,.08);display:none;gap:10px;transform:translateY(110%);transition:transform .25s ease}
+.dock.on{transform:none}
+.dock .btn{flex:1;min-height:52px;padding:0 14px;font-size:16px}
+@media (max-width:760px){.dock{display:flex}}
+
+/* ---------- видео-окошко в углу ----------
+   Слева внизу: ролик играет сам, без звука и по кругу. Клик — большой плеер со звуком, крестик — убрать.
+   На телефоне окошко сжимается в полоску и поднимается над нижней кнопкой. */
+.vw{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;width:260px;border-radius:var(--r);background:var(--char);color:var(--on-char);box-shadow:var(--sh-pop);animation:vw-in .32s ease-out both;transition:margin-bottom .25s ease}
+.vw[hidden]{display:none}
+@keyframes vw-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.vw-open{display:block;width:100%;padding:0;border:0;border-radius:inherit;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .2s}
+.vw-open:hover{box-shadow:inset 0 0 0 1.5px var(--lemon)}
+.vw-pic{position:relative;display:block;aspect-ratio:16/9;background:#111;overflow:hidden}
+.vw-pic img,.vw-pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vw-play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:var(--lemon);color:var(--ink);display:grid;place-items:center}
+.vw-play svg{width:16px;height:16px;margin-left:2px}
+.vw-cap{display:grid;gap:4px;padding:12px 16px 14px}
+.vw-cap strong{font:600 15px/1.3 var(--f-body)}
+.vw-cap span{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--on-char-mute)}
+.vw-cap span i{font-style:normal;color:var(--lemon)}
+.vw-x{position:absolute;top:-14px;right:-10px;z-index:1;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:var(--char);color:var(--on-char);display:grid;place-items:center;cursor:pointer;padding:0}
+.vw-x:hover{background:#000}
+.vw-x svg{width:16px;height:16px}
+@media (max-width:760px){
+  .vw{left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(250px,calc(100vw - 96px))}
+  .vw-open{display:flex;align-items:center}
+  .vw-pic{flex:0 0 96px;aspect-ratio:auto;height:72px}
+  .vw-play{width:26px;height:26px;right:6px;bottom:6px}
+  .vw-play svg{width:11px;height:11px}
+  .vw-cap{min-width:0;padding:10px 12px;gap:2px}
+  .vw-cap strong{font-size:14px}
+  .vw-cap span{white-space:nowrap}
+  .vw-cap span i{display:none}
+  .vw-x{width:30px;height:30px;top:-12px;right:-8px}
+  body.dock-on .vw{margin-bottom:76px}
+}
+
+/* ---------- окна: оплата и большой плеер ----------
+   Закрытое окно скрыто через visibility, а не display: формы оплаты грузятся в него заранее и знают свою высоту. */
+.modal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .18s}
+.modal.is-open{visibility:visible;opacity:1;pointer-events:auto}
+.modal-bg{position:absolute;inset:0;background:rgba(23,23,22,.66);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-box{position:relative;background:var(--white);color:var(--ink);border-radius:var(--r);width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow:auto;padding:clamp(22px,3vw,32px);box-shadow:var(--sh-pop)}
+/* Keep registration forms scrollable when embedded widget styles load. */
+#reg-free > .modal-box,
+#reg-vip > .modal-box{
+  box-sizing:border-box;
+  max-height:calc(100dvh - 40px);
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.registration-head{position:sticky;top:0;z-index:3;background:var(--white);padding-bottom:1px}
+.registration-head .modal-x{top:0;right:0}
+.registration-widget{width:100%;min-width:0}
+.modal-title{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:32px;line-height:1;padding-right:48px;margin-bottom:16px}
+.modal-title em{font-family:var(--f-accent);text-transform:none}
+.modal-x{position:absolute;top:16px;right:16px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.modal-x:hover{background:var(--lemon)}
+.modal-x svg{width:16px;height:16px}
+.gc-stack{display:grid}
+.gc{grid-area:1/1;min-width:0;visibility:hidden}
+.modal.is-open .gc.is-on{visibility:visible}
+.modal-wait,.modal-fail{color:var(--mute);font-size:var(--fs-small);padding:6px 0}
+.modal-fail a{color:var(--ink)}
+.modal-video{position:relative;width:100%;max-width:min(1180px,calc((100dvh - 110px)*1.7778))}
+.modal-video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--r);background:#000;box-shadow:var(--sh-pop)}
+.modal-video .modal-x{top:-52px;right:0;background:var(--white)}
+.modal-video .modal-fail{background:var(--char);color:var(--on-char-mute);padding:28px 24px;border-radius:var(--r)}
+.modal-video .modal-fail a{color:var(--on-char)}
+/* знак школы в шапке */
+.logo__mark{display:block;flex:none;width:30px;height:33px;align-self:center}
+
+/* ── первый экран ── */
+.hero{padding-block:clamp(36px,6vw,72px) clamp(56px,7vw,96px);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr 1.02fr;gap:clamp(24px,4vw,56px);align-items:center}
+.hero-copy{min-width:0;position:relative;z-index:5}
+.hero .badge{margin-bottom:26px}
+.hero .sub{font:700 var(--fs-h1)/1.22 var(--f-body);letter-spacing:-.015em;margin:28px 0 14px;max-width:27ch;text-wrap:balance}
+.hero .lead{font-size:clamp(17px,1.45vw,19px);max-width:52ch}
+.hero .ctas{margin-top:30px}
+.hero .checks{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;max-width:580px}
+.checks li span{display:block;font-weight:400;color:var(--mute)}
+/* видео крупно и чуть заходит за правый край сетки; подписи — в пустых углах кадра, стрелки не задевают Павла */
+.hero .disp{font-size:clamp(56px,7.4vw,104px)}
+.stage{position:relative;justify-self:start;width:min(560px,calc(100% + 96px));margin:-76px 0 0 -48px}
+.st-1{left:-5%;top:9.6%;transform:rotate(-7deg);max-width:150px}
+.st-2{right:-10%;bottom:9.5%;transform:rotate(4deg);max-width:124px;text-align:right}
+.st-3{right:-4%;top:6.6%;transform:rotate(5deg);max-width:150px;text-align:right}
+.st-3 svg{margin-left:auto;transform:scaleX(-1)}
+.stage .price-tag{left:8%;bottom:20%}
+/* видео: Павел жмёт пробел, из ноутбука вылетают документы и слайды; фон ролика = --paper, края растворяются */
+.hero-vid{position:relative;width:100%;aspect-ratio:720/918;max-width:100%;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 80%,transparent 99%),linear-gradient(to right,transparent,#000 4%,#000 97%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 80%,transparent 99%),linear-gradient(to right,transparent,#000 4%,#000 97%,transparent);mask-composite:intersect}
+/* снизу неподвижный кадр, над ним два дубля; виден только тот, что играет. Все три начинаются и кончаются одним кадром — смена без шва */
+.hero-vid img,.hero-vid video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.hero-vid video{opacity:0}
+.hero-vid video.on{opacity:1}
+/* средние экраны: видео в своей колонке, без захода на текст */
+@media (min-width:901px) and (max-width:1299px){
+  .stage{margin:-40px 0 0;width:100%}
+  .st-1{left:-6%}
+  .st-2{right:-3%}
+  .st-3{right:-2%}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{justify-self:center;width:min(100%,460px);margin:8px 0 0}
+  .st-1{left:0;top:13%}
+  .st-2{right:-1%;bottom:3%}
+  .st-3{right:-1%;top:2%}
+  .stage .price-tag{left:2%;bottom:6%}
+  .hero .sub{max-width:none}
+}
+@media (max-width:520px){
+  .hero .checks{grid-template-columns:1fr}
+  .hero .ctas .btn{width:100%}
+  .sticker .hand{font-size:22px}
+  .st-1,.st-3{max-width:36%}
+  .sticker svg{width:56px}
+}
+
+/* ── доступ ── */
+.access .tags{margin-top:16px}
+.access .src{margin-top:14px}
+.access .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:clamp(26px,3vw,36px);padding-top:clamp(22px,2.6vw,30px);border-top:1px solid var(--line)}
+.access .steps li{font-size:var(--fs-card);color:var(--mute)}
+.access .steps b{color:var(--ink);font-size:17px;margin-bottom:2px}
+@media (max-width:760px){.access .steps{grid-template-columns:1fr}}
+
+/* ── задачи: во сколько раз быстрее ── */
+.task{display:flex;flex-direction:column;gap:10px}
+.task .x{font-family:var(--f-display);font-size:clamp(54px,5.4vw,72px);line-height:.85;letter-spacing:-.01em}
+.task h3{font:700 19px/1.3 var(--f-body);margin:6px 0 0}
+.task p{font-size:var(--fs-card);color:var(--mute)}
+.task dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:auto 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.task dt{font-size:13px;color:var(--mute)}
+.task dd{margin:4px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.task .was dd{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(0,0,0,.35);font-weight:500}
+.task .now dd span{background:var(--lemon);padding:1px 8px;border-radius:6px}
+.after{margin-top:clamp(30px,4vw,44px);display:flex;gap:20px 32px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.after p{font-size:clamp(18px,1.6vw,20px);line-height:1.45;font-weight:600;max-width:52ch}
+.bg-char .after p{color:var(--on-char)}
+.tasks .note{margin-top:14px}
+
+/* ── замер по кейсам ── */
+.proof .stats{--n:4}
+.proof .stat .num{font-size:clamp(36px,3.6vw,54px);white-space:nowrap}
+.proof .ctable{margin-top:clamp(36px,4.6vw,56px)}
+.ctable-cap{font:700 19px/1.3 var(--f-body);margin:clamp(40px,5vw,60px) 0 16px}
+.proof .ctable{margin-top:0}
+.crow{grid-template-columns:1.3fr 1.5fr .8fr .95fr .45fr}
+.crow .x{font-family:var(--f-display);font-size:26px;line-height:1;text-align:right;color:var(--mute)}
+.crow:first-child .x{font:inherit;color:inherit}
+@media (max-width:760px){
+  .crow{grid-template-columns:1fr auto auto;grid-template-areas:"who who who" "task task task" "was now x"}
+  .crow .x{grid-area:x}
+}
+.total{display:grid;grid-template-columns:auto 1fr;gap:clamp(18px,3vw,40px);align-items:end;margin-top:clamp(36px,4.6vw,56px)}
+.total .big-num{color:var(--lemon)}
+.total p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:36ch}
+.proof .how{margin-top:clamp(26px,3vw,36px);max-width:96ch}
+@media (max-width:720px){.total{grid-template-columns:1fr}.total .big-num{font-size:clamp(96px,30vw,150px)}}
+
+/* ── три возраста ── */
+.age .n{display:block;font-family:var(--f-display);font-size:clamp(46px,4.6vw,60px);line-height:.9;margin-bottom:18px}
+.age p{color:var(--mute);font-size:var(--fs-card)}
+.study{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:1.45fr .75fr;gap:var(--gap-col);align-items:center}
+.study>*{min-width:0}
+.study p{font-size:clamp(17px,1.5vw,19px);line-height:1.55;max-width:60ch}
+.study .note{margin-top:14px}
+@media (max-width:860px){.study{grid-template-columns:1fr}}
+
+/* ── программа: уроки карточками с 3D-кубиком (раскладка как на /kurs/claude/) ── */
+.prog-head{position:relative}
+.prog-head .lead{max-width:54ch}
+.st-prog{right:0;bottom:-34px;transform:rotate(-3deg);text-align:right}
+.st-prog .hand{white-space:nowrap}
+.st-prog svg{margin:2px 34px 0 auto}
+.lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.les{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--white);border-radius:var(--r);padding:clamp(20px,2.3vw,28px)}
+.les-art{flex:none;height:clamp(128px,11.6vw,160px);margin:-6px 0 12px;transform:translate3d(0,calc(var(--drift,0)*1px),0)}
+.les-art img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 92%;transition:transform .5s cubic-bezier(.2,.9,.25,1.25)}
+.les:hover .les-art img{transform:translateY(-6px) rotate(-4deg) scale(1.04)}
+.les .n{position:absolute;top:clamp(16px,1.9vw,22px);right:clamp(20px,2.3vw,28px);font:italic 400 clamp(38px,3.4vw,48px)/1 var(--f-accent);color:var(--beige-ink)}
+.les h3{font:700 clamp(18px,1.5vw,20px)/1.28 var(--f-body);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.les p{margin:0;font-size:var(--fs-card);color:var(--mute)}
+.les-body{display:flex;flex-direction:column;gap:8px;min-width:0}
+/* первый урок — широкая плитка: кубик слева, текст справа */
+.les--wide{grid-column:span 2;flex-direction:row;align-items:center;gap:clamp(18px,3vw,40px)}
+.les--wide .les-art{height:clamp(176px,16vw,224px);margin:0}
+.les--wide .les-body{display:flex;flex-direction:column;gap:10px;min-width:0;padding-right:clamp(40px,5vw,72px)}
+.les--wide h3{font-size:clamp(21px,2vw,27px);line-height:1.2}
+.les--wide p{max-width:46ch}
+/* бонусы: угольная плитка с подарком и две плитки без картинки */
+.les--gift{background:var(--char);color:var(--on-char);flex-direction:row;align-items:center;gap:6px}
+.les--gift .les-art{height:clamp(128px,11vw,156px);margin:0 0 0 -8px}
+.les .gift-t{margin:0;color:var(--on-char);font:400 clamp(24px,2.2vw,30px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
+.les .gift-t b{display:block;font-weight:400;font-size:clamp(66px,6.4vw,90px);line-height:.85;color:var(--lemon);margin-bottom:6px}
+.les--bonus{justify-content:flex-end}
+.les--bonus .chip{position:absolute;top:clamp(18px,2vw,24px);left:clamp(20px,2.3vw,28px)}
+.les--bonus h3{margin-top:44px}
+.prog-cta{margin-top:40px}
+@media (max-width:1000px){
+  .lessons{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .les--gift{grid-column:1/-1}
+}
+@media (max-width:1100px){
+  .st-prog{position:static;transform:rotate(-2deg);text-align:left;display:flex;align-items:flex-end;gap:6px;margin-top:14px}
+  .st-prog svg{margin:0 0 -18px;width:46px}
+}
+/* телефон: кубик слева, текст справа — плитки короче, программа не растягивается на десять экранов */
+@media (max-width:640px){
+  .lessons{grid-template-columns:1fr;gap:10px}
+  .les,.les--wide{grid-column:auto;flex-direction:row;align-items:flex-start;gap:14px;padding:18px 18px 20px}
+  .les-art,.les--wide .les-art{height:84px;width:84px;margin:0}
+  .les-art img{margin-inline:auto}
+  .les-body,.les--wide .les-body{display:flex;flex-direction:column;gap:6px;padding-right:0}
+  .les .n{font-size:30px;top:14px;right:16px}
+  .les h3,.les--wide h3{font-size:17.5px;padding-right:34px}
+  .les--gift{align-items:center}
+  .les--gift .les-art{height:104px;width:104px;margin:0}
+  .les--bonus{flex-direction:column;gap:6px}
+  .les--bonus .chip{position:static;align-self:flex-start;margin-bottom:4px}
+  .les--bonus h3{margin-top:0}
+}
+
+/* ── урок в Claude ── */
+.trial .lead{color:var(--on-char)}
+.trial .lead+.lead{margin-top:14px;color:var(--on-char-mute);font-size:var(--fs-body)}
+.win-foot .ctas{gap:10px}
+
+/* ── калькулятор ── */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.calc>*{min-width:0}
+@media (max-width:860px){.calc{grid-template-columns:1fr}}
+
+/* ── автор ── */
+.author .photo{aspect-ratio:4/5;max-width:460px}
+.author .photo img{object-position:46% 50%}
+.author .ph-note{left:auto;right:18px;bottom:auto;top:18px;text-align:right;max-width:60%;transform:rotate(-3deg)}
+.author .lead{max-width:56ch}
+.facts-num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:30px 0 0;padding:26px 0 0;list-style:none;border-top:1px solid var(--line)}
+.facts-num b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(40px,4vw,54px);line-height:.9;margin-bottom:6px}
+.facts-num span{font-size:var(--fs-card);color:var(--mute)}
+.clients{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.clients .eyebrow{margin-bottom:12px}
+.clients ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 20px;font:italic 400 clamp(19px,1.7vw,22px)/1.35 var(--f-accent)}
+@media (max-width:860px){.author .photo{aspect-ratio:4/3;max-width:none}.author .photo img{object-position:46% 30%}}
+
+/* ── тарифы ── */
+.tariffs .head{text-align:center}
+.tariffs .head .lead{margin-inline:auto}
+.plan--hit .btn{background:var(--lemon);color:var(--ink);box-shadow:var(--sh-btn)}
+.plan--hit .btn:hover{background:var(--lemon-2)}
+.tariffs .outline{margin-top:28px;max-width:920px;margin-inline:auto}
+.tariffs .outline p{color:var(--on-char-mute)}
+.tariffs .outline b{color:var(--on-char)}
+
+/* ── письмо руководителю ── */
+.boss .ctas{margin-top:26px}
+.boss .copied{display:block;margin-top:12px;min-height:20px}
+
+/* ── вопросы ── */
+.faq-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--gap-col);align-items:start}
+.faq-wrap>*{min-width:0}
+@media (max-width:860px){.faq-wrap{grid-template-columns:1fr}}
+
+/* ── результаты: ролик под заголовком, кубики в карточках ── */
+.results .head{text-align:center;margin-bottom:clamp(24px,3vw,36px)}
+.res-vid{margin:0 auto;max-width:760px}
+.res-vid-open{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:var(--r);overflow:hidden;background:#111;color:var(--ink);cursor:pointer;box-shadow:var(--sh-win)}
+.res-vid-open img,.res-vid-open video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.res-vid-open video{opacity:0;transition:opacity .3s}
+.res-vid-open video.on{opacity:1}
+.res-vid-open::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 0 var(--lemon);transition:box-shadow .2s;pointer-events:none}
+.res-vid-open:hover::after{box-shadow:inset 0 0 0 3px var(--lemon)}
+.res-vid-open:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.res-vid-btn{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:var(--r-pill);background:var(--lemon);font:600 15px/1 var(--f-body);box-shadow:var(--sh-btn);transition:background .2s}
+.res-vid-btn svg{flex:0 0 auto;width:30px;height:30px;padding:8px 7px 8px 9px;border-radius:50%;background:var(--ink);color:var(--lemon);box-sizing:border-box}
+.res-vid-btn small{font-size:13px;font-weight:500;color:rgba(23,23,22,.62)}
+.res-vid-open:hover .res-vid-btn{background:var(--lemon-2)}
+.res-vid figcaption{margin:18px auto 0;max-width:52ch;text-align:center;color:var(--mute);font-size:var(--fs-card)}
+.res-vid figcaption .hand{display:block;margin-bottom:6px;font-size:clamp(26px,2.4vw,31px);color:var(--ink)}
+.results .res-lead{text-align:center;margin:clamp(40px,5vw,60px) auto clamp(28px,3.5vw,40px)}
+.vw.vw-away{animation:none;visibility:hidden;opacity:0}   /* пока ролик блока на экране, окошко с тем же роликом спрятано; вернётся с той же анимацией */
+.out .out-art{width:104px;height:104px;margin:-10px 0 -4px -10px}
+.out .out-art img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:560px){
+  .res-vid-btn{left:10px;bottom:10px;padding:7px 14px 7px 7px;font-size:14px;gap:8px}
+  .res-vid-btn svg{width:26px;height:26px;padding:7px 6px 7px 8px}
+  .res-vid-btn small{display:none}
+}
+
+/* ── финал ── */
+.final .bgimg img{object-position:50% 30%}
+@media (max-width:760px){.final .bgimg img{object-position:64% 0}}
+.final .btn-ghost{color:#fff}
+.final .btn-ghost:hover{background:rgba(255,255,255,.1)}
+
+/* окна поверх страницы прячут окошко видео */
+body.modal-open .vw,body.modal-open .dock{visibility:hidden}
+
+.plans--2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin-inline:auto}
+@media (max-width:980px){.plans--2{grid-template-columns:1fr;max-width:520px}}
+.access .card .btn{margin-top:18px}
+.vibe-h1>span{font-size:.78em}
+.lessons--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.lessons--4{grid-template-columns:1fr}}
+
+.hero .vibe-h1 em{max-width:15ch;font-size:.57em;line-height:1.04}.hero .vibe-h1 span{white-space:normal}.hero .sub{max-width:36em}.lp-faq{max-width:800px;margin:auto}.lp-faq details{border-top:1px solid #d5d0c6;padding:1.1rem 0}.lp-faq details:last-child{border-bottom:1px solid #d5d0c6}.lp-faq summary{font-weight:700;cursor:pointer}.lp-faq p{margin:.65em 0 0}.foot .linkbtn{display:inline-block}@media(max-width:620px){.hero .vibe-h1 em{font-size:.67em}}</style></head><body><header class="top"><div class="wrap"><a class="logo" href="https://iiuniversitet.ru/" aria-label="iiuniversitet, на главную"><img class="logo__mark" src="https://iiuniversitet.ru/mk/claude/img/logo.png" alt="" width="30" height="33"><b translate="no">iiuniversitet</b><span>Центр обучения нейросетям</span></a><nav class="nav" aria-label="Разделы страницы"><a href="#program">Программа</a><a href="#author">Спикер</a><a href="#tariffs">Участие</a><a href="#faq">Вопросы</a></nav><a class="btn btn-lemon" href="#tariffs">Участие</a></div></header><main><section class="hero" id="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="badge"><i></i>Мастер-класс Павла Лебедева · 23 декабря</div><h1 class="disp vibe-h1"><span>Путь в ИИ:</span><em>как передать рутину нейросетям в 2027 году</em></h1><p class="sub">На живом примере покажем, как в ChatGPT и Codex превратить повторяющуюся задачу в рабочий инструмент, не написав ни строчки кода вручную.</p><div class="ctas"><a class="btn btn-lemon" href="#tariffs">Как участвовать <span class="arr">→</span></a><a class="btn btn-ghost" href="#program">Посмотреть программу</a></div><ul class="checks"><li><div>Одна рабочая задача <span>от постановки до проверки</span></div></li><li><div>Три исходные таблицы <span>и один сводный отчёт</span></div></li><li><div>ChatGPT и Codex <span>без ручного написания кода</span></div></li><li><div>Повторный запуск <span>на новых файлах</span></div></li></ul></div><div class="stage" aria-hidden="true"><div class="hero-vid"><img src="https://iiuniversitet.ru/mk/claude/img/hero.jpg" alt="" width="720" height="918"></div><div class="sticker st-1"><span class="hand">опыт не&nbsp;нужен!</span><svg width="70" height="44" viewBox="0 0 70 44"><path d="M6 6 C 22 30, 40 38, 62 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M52 27 L63 34 L52 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="sticker st-2"><svg width="70" height="44" viewBox="0 0 70 44" style="margin-left:auto"><path d="M64 38 C 50 14, 30 6, 8 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M18 3 L7 10 L17 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="hand">в&nbsp;прямом эфире</span></div><div class="sticker st-3"><span class="hand">новый файл, тот же процесс</span><svg width="70" height="40" viewBox="0 0 70 40"><path d="M6 4 C 14 24, 34 34, 60 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M49 19 L61 22 L54 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><div class="price-tag">23 декабря</div></div></div></section><section class="sec bg-white access" id="what"><div class="wrap"><div class="head"><p class="eyebrow">Зачем этот эфир</p><h2 class="h2">Как не забрать старую рутину <em>в новый год</em></h2><p class="lead">В 2026-м многие уже просили нейросети написать письмо, придумать идеи или разобрать документ. А декабрьский отчёт всё равно собирают руками из трёх таблиц. На эфире покажем, как перейти от разовых запросов к процессу, который можно запустить снова в январе.</p></div></div></section><section class="sec program" id="program"><div class="wrap"><div class="head prog-head"><p class="eyebrow">Программа мастер-класса</p><h2 class="h2">Что разберём <em>на&nbsp;эфире</em></h2><p class="lead">От выбора задачи до повторного запуска. Большая часть эфира посвящена живой работе в Codex.</p><div class="sticker st-prog" aria-hidden="true"><span class="hand">без&nbsp;воды</span><svg width="56" height="58" viewBox="0 0 56 58"><path d="M44 4 C 54 24, 42 44, 12 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M22 41 L11 50 L23 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></div></div><div class="lessons lessons--4"><article class="les"><div class="les-art"><img src="https://iiuniversitet.ru/mk/claude/img/k-laptop.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div><div class="les-body"><span class="n">01</span><h3>Как выбрать первую задачу для ИИ</h3><p>Берём то, что делали руками каждую неделю. Отделяем повторяющиеся шаги от решений, которые лучше оставить за собой.</p></div></article><article class="les"><div class="les-art"><img src="https://iiuniversitet.ru/mk/claude/img/k-idea.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div><div class="les-body"><span class="n">02</span><h3>Зачем здесь ChatGPT, Claude и Codex</h3><p>В ChatGPT или Claude формулируем задачу: какие данные есть и что хотим получить. В Codex собираем инструмент, который можно запускать на новых файлах. Осваивать сразу все три не нужно.</p></div></article><article class="les"><div class="les-art"><img src="https://iiuniversitet.ru/mk/claude/img/k-point.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div><div class="les-body"><span class="n">03</span><h3>Живое демо в Codex</h3><p>Из трёх обезличенных таблиц собираем сводный отчёт без ручного написания кода. Сверяем цифры, проверяем дубли и пропуски. Подставляем новые файлы и запускаем инструмент снова.</p></div></article><article class="les"><div class="les-art"><img src="https://iiuniversitet.ru/mk/claude/img/k-papers.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></div><div class="les-body"><span class="n">04</span><h3>Что оставить в 2026-м</h3><p>Напишите в чат одну задачу, которую больше не хотите делать руками. На паре примеров покажем, как поставить задачу ИИ и проверить, что получилось.</p></div></article></div></div></section><section class="sec bg-white author" id="author"><div class="wrap cols"><figure class="photo"><img src="https://iiuniversitet.ru/mk/claude/img/author.jpg" alt="Павел Лебедев, с книгой «Ты посмотрел сюда»" width="1280" height="850" loading="lazy"></figure><div><p class="eyebrow">Спикер</p><h2 class="h2">Павел <em>Лебедев</em></h2><p class="lead">Основатель центра обучения нейросетям <span translate="no">iiuniversitet.ru</span>. С&nbsp;2011 года изучает искусственный интеллект. Проводит корпоративные тренинги и&nbsp;консультирует бизнес по&nbsp;внедрению нейросетей.</p></div></div></section><section class="sec bg-char tariffs" id="tariffs"><div class="wrap"><div class="head"><p class="eyebrow">Участие</p><h2 class="h2">Присоединяйтесь <em>к эфиру</em></h2><p class="lead">23 декабря · Мастер-класс Павла Лебедева</p><p class="lead">Ссылка на регистрацию появится здесь, когда откроется запись.</p><div class="ctas"><a class="btn btn-lemon" href="https://t.me/pmlebedev_support">Задать вопрос об эфире</a></div></div></div></section><section class="sec bg-white" id="faq"><div class="wrap"><div class="head"><h2 class="h2">Частые <em>вопросы</em></h2></div><div class="lp-faq"><details><summary>Подойдёт, если я только начинаю?</summary><p>Да. Начнём со знакомой задачи и покажем каждый шаг на понятном примере. Писать код вручную не нужно.</p></details><details><summary>Нужно ли пользоваться всеми тремя инструментами?</summary><p>Нет. Для постановки задачи подойдёт ChatGPT или Claude, а сам инструмент на эфире соберём в Codex.</p></details><details><summary>А если я не работаю с отчётами?</summary><p>Возьмите свою повторяющуюся задачу: например, свести заявки или разобрать пачку документов. В конце разберём примеры из чата.</p></details></div></div></section><section class="final" id="start"><div class="bgimg"><img src="https://iiuniversitet.ru/mk/claude/img/final.jpg" alt="Павел Лебедев в светлом офисе с высокими окнами" width="1920" height="1072" loading="lazy"></div><div class="wrap"><h2 class="h2">Путь в ИИ: <em>начните с одной задачи</em></h2><p class="lead">Подумайте, что в январе вы больше не хотите делать руками.</p><div class="ctas ctas--stack"><a class="btn btn-lemon" href="#tariffs">Как участвовать <span class="arr">→</span></a><a class="btn btn-ghost" href="https://t.me/pmlebedev_support" target="_blank" rel="noopener">Задать вопрос</a></div></div></section></main><footer class="foot"><div class="wrap"><div class="foot-grid"><div><a class="logo" href="https://iiuniversitet.ru/" aria-label="iiuniversitet, на главную"><b translate="no">iiuniversitet</b></a><p class="req">ОГРНИП: 309784729600549 · ИНН: 781133511119<br>ИП Лебедев Павел Михайлович</p></div><div><h3>Обучение</h3><ul><li><a href="https://kurs.iiuniversitet.ru/masterskaya" target="_blank" rel="noopener">Курс «Мастерская презентаций»</a></li><li><a href="https://iiuniversitet.ru/kurs/codex/">Codex на максималках</a></li><li><a href="https://iiuniversitet.ru/ai_for_scheets/">Нейросети для&nbsp;таблиц и&nbsp;аналитики</a></li><li><a href="https://iiuniversitet.ru/kurs-antikrizis/">Антикризис с&nbsp;ИИ, бесплатно</a></li></ul></div><div><h3>Контакты</h3><ul><li><a href="https://t.me/pmlebedev_support" target="_blank" rel="noopener">Служба заботы в&nbsp;Telegram</a></li><li><a href="https://t.me/marketograf" target="_blank" rel="noopener">Telegram-канал</a></li><li><a href="https://youtube.com/@marketograf" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://instagram.com/pmlebedev" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://vk.com/aiclub" target="_blank" rel="noopener">ВКонтакте</a></li><li>sales@pmlebedev.ru</li></ul></div><div><h3>Сотрудничество</h3><ul><li><a href="https://iiuniversitet.ru/#corporate">Корпоративное обучение</a></li><li><a href="https://t.me/pmlebedev_support" target="_blank" rel="noopener">Реклама и&nbsp;партнёрство</a></li></ul></div><div><h3>Документы</h3><ul><li><a href="https://kurs.iiuniversitet.ru/policy_privacy" target="_blank" rel="noopener">Политика обработки персональных данных</a></li><li><a href="https://kurs.iiuniversitet.ru/consent/personal_data" target="_blank" rel="noopener">Согласие на&nbsp;обработку персональных данных</a></li><li><a href="https://kurs.iiuniversitet.ru/oferta" target="_blank" rel="noopener">Оферта</a></li><li><a href="https://iiuniversitet.ru/official-info/">Сведения об образовательной организации</a></li></ul></div></div><div class="flex"><span>© 2026 Центр обучения нейросетям iiuniversitet.ru</span><a class="linkbtn" href="#hero">Наверх</a></div></div></footer></body></html>
