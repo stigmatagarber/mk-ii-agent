@@ -64,3 +64,57 @@ const current=new URL(location.href).searchParams.get('lang');mainLang(Object.ha
 locale.addEventListener('change',()=>{const l=locale.value,url=new URL(location.href);url.searchParams.set('lang',l);history.replaceState(null,'',url);mainLang(l)});
 const video=document.querySelector('.gl-video'),dialog=document.querySelector('#iu-video'),player=dialog.querySelector('video');
 video.addEventListener('click',()=>{player.src=video.dataset.video;dialog.showModal();player.play().catch(()=>{})});dialog.addEventListener('close',()=>{player.pause();player.removeAttribute('src');player.load();video.focus()});
+
+const projectsCopy={
+ru:['Практика без ручного кода','Соберите рабочий','инструмент с ИИ','Сайт или калькулятор в Codex, командная сводка в Claude, дашборд из таблиц. Выберите, что хотите сделать, и посмотрите, на каком курсе этому учат.','Посмотреть проекты','Вводное видео','Попробуйте учебный пример','Примеры на вымышленных данных','Калькулятор услуги','Сводка для команды','Дашборд продаж','Сайт с расчётом стоимости','Бриф по проекту на одной странице','Продажи по каналам','Объём работ','За единицу','Итого','Что сделали','Что дальше','Что требует внимания','Согласовали бриф','Проверить структуру','Подтвердить сроки','Почта','Соцсети','Поиск','Выбрать курс под этот проект','Что вы сделаете на курсе','Пример результата, программа и формат. Начните с того, что хотите сделать.','Сайт с калькулятором','Повторяемая сводка','Дашборд по своим данным','Презентация к выступлению','Как проходит обучение','Выберите реальную задачу','Соберите по шагам','Проверьте на новом примере','Возьмите рабочую задачу или учебные материалы.','Повторите приём из урока и примените его к своим данным.','Проверьте формулу, ссылку или вывод перед тем, как делиться.','Что входит в каждый формат','Самостоятельно, с обратной связью или с личным разбором.','Сравнить форматы Claude','Сравнить форматы Codex'],
+en:['Hands-on, no coding required','Build something useful','with AI','A website or calculator with Codex, a team briefing with Claude, or a dashboard from spreadsheets. Pick a project to see which course teaches it.','Explore projects','Intro video','Try a practice example','Examples use fictional data','Price calculator','Team briefing','Sales dashboard','A website with a price calculator','A one-page project briefing','Sales by channel','Quantity','Per item','Total','Done','Next','Needs attention','Brief approved','Review structure','Confirm deadlines','Email','Social','Search','Find the course for this project','What you’ll make in each course','See an example, the curriculum and how you’ll study. Start with what you want to make.','Website with a calculator','Reusable briefing','Dashboard from your data','A deck ready to present','How learning works','Pick a real task','Build it step by step','Check it on a fresh example','Use a real task or start with practice material.','Follow the lesson and apply the method to your own data.','Check the calculation, link or conclusion before you share it.','Compare study options','Study alone, get feedback or discuss your project in a private consultation.','Compare Claude options','Compare Codex options'],
+es:['Práctica sin escribir código','Crea una herramienta','útil con IA','Un sitio o una calculadora con Codex, un resumen con Claude o un panel con tus datos. Elige un proyecto y descubre qué curso lo enseña.','Explorar proyectos','Vídeo introductorio','Prueba un ejemplo práctico','Ejemplos con datos ficticios','Calculadora','Resumen de equipo','Panel de ventas','Un sitio con calculadora de precios','Resumen del proyecto en una página','Ventas por canal','Cantidad','Por unidad','Total','Hecho','Siguiente paso','Requiere atención','Brief aprobado','Revisar la estructura','Confirmar los plazos','Correo','Redes','Búsqueda','Ver el curso de este proyecto','Qué crearás en cada curso','Mira un ejemplo, el temario y la modalidad. Empieza por lo que quieres crear.','Sitio con calculadora','Resumen reutilizable','Panel con tus datos','Presentación lista','Cómo se aprende','Elige una tarea real','Créala paso a paso','Comprueba con otro ejemplo','Usa una tarea real o empieza con materiales de práctica.','Sigue la lección y aplica el método a tus datos.','Comprueba el cálculo, el enlace o la conclusión antes de compartir.','Compara modalidades','A tu ritmo, con asesoría o en una consulta individual.','Comparar Claude','Comparar Codex'],
+de:['Praxis ohne eigenen Code','Erstellen Sie ein','Werkzeug mit KI','Eine Website oder ein Preisrechner mit Codex, ein Briefing mit Claude oder ein Dashboard aus Tabellen. Wählen Sie ein Projekt und finden Sie den passenden Kurs.','Projekte entdecken','Einführungsvideo','Übungsbeispiel ausprobieren','Beispiele mit fiktiven Daten','Preisrechner','Teambriefing','Vertriebsdashboard','Website mit Preisrechner','Projektbriefing auf einer Seite','Verkäufe nach Kanal','Menge','Pro Einheit','Gesamt','Erledigt','Nächster Schritt','Offen','Briefing bestätigt','Struktur prüfen','Fristen bestätigen','E-Mail','Soziale Medien','Suche','Passenden Kurs ansehen','Das erstellen Sie im Kurs','Beispiel, Inhalte und Lernformat. Beginnen Sie mit dem, was Sie erstellen möchten.','Website mit Preisrechner','Wiederverwendbares Briefing','Dashboard mit eigenen Daten','Fertige Präsentation','So läuft der Kurs ab','Reale Aufgabe auswählen','Schritt für Schritt umsetzen','An einem neuen Beispiel prüfen','Nutzen Sie eine echte Aufgabe oder Übungsmaterial.','Wenden Sie die Methode aus der Lektion auf eigene Daten an.','Prüfen Sie Rechnung, Link oder Ergebnis, bevor Sie es teilen.','Lernformate vergleichen','Selbstständig, mit Feedback oder im Einzelgespräch.','Claude-Formate vergleichen','Codex-Formate vergleichen']
+};
+let projectIndex=0, projectQty=3;
+const studio=document.querySelector('#iu-studio');
+const demoRegion=studio.querySelector('.iu-demo-screen');
+const prText=()=>projectsCopy[document.documentElement.lang]||projectsCopy.ru;
+function updateProjectDemo(){
+ const p=prText();studio.querySelectorAll('.iu-demo-choices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===projectIndex)));
+ const type=node('span',['Codex','Claude','AI for data'][projectIndex],'iu-demo-type');
+ const h=node('h3',p[11+projectIndex]);const demo=node('div','', 'iu-demo-body');
+ if(projectIndex===0){
+   const label=node('label',p[14]); const qty=node('input'); qty.type='number';qty.min='1';qty.max='99';qty.value=projectQty;qty.id='iu-count';label.htmlFor=qty.id;label.append(qty);
+   const desc=node('span',p[15]+' · 20');const result=node('output',String(projectQty*20));result.htmlFor=qty.id;
+   const total=node('div','','iu-total');total.append(node('b',p[16]),result);
+   qty.addEventListener('input',()=>{projectQty=qty.valueAsNumber;result.textContent=Number.isFinite(projectQty)&&qty.validity.valid?String(projectQty*20):'…'});
+   const f=node('div','','iu-demo-input');f.append(label,desc);demo.append(f,total);
+ }else if(projectIndex===1){
+   for(let i=0;i<3;i++){const row=node('div','','iu-demo-line');row.append(node('b',p[17+i]),node('span',p[20+i]));demo.append(row)}
+ }else{
+   [72,45,59].forEach((v,i)=>{const a=node('div','','iu-chart-row'), meter=node('meter');meter.min=0;meter.max=100;meter.value=v;meter.setAttribute('aria-label',p[23+i]);a.append(node('span',p[23+i]),meter,node('b',String(v)));demo.append(a)})
+ }
+ const go=node('a',p[26],'iu-project-go');go.href='#iu-course-'+[1,0,2][projectIndex];
+ demoRegion.replaceChildren(type,h,demo,go);
+}
+function showProjects(){
+ const p=prText(), l=document.documentElement.lang;
+ const h=document.querySelector('.gl-hero .disp');h.replaceChildren(document.createTextNode(p[1]+' '),node('em',p[2]));
+ const badge=document.querySelector('.gl-hero__badge');badge.replaceChildren(node('i'),document.createTextNode(p[0]));
+ document.querySelector('.gl-hero__copy .lead').textContent=p[3];
+ document.querySelector('.gl-hero .ctas a[href="#education"]').textContent=p[4];
+ document.querySelector('.gl-hero .gl-more').textContent=p[5];
+ studio.querySelector('.iu-demo-label').textContent=p[6];
+ studio.querySelector('.iu-demo-note').textContent=p[7];
+ studio.querySelectorAll('.iu-demo-choices button').forEach((b,i)=>b.textContent=p[8+i]);
+ document.querySelector('#education .h2').textContent=p[27];document.querySelector('#education .lead').textContent=p[28];
+ document.querySelectorAll('.iu-track').forEach(e=>{
+  const i=+e.dataset.track;const card=e.closest('.iu-catalog-card');card.id='iu-course-'+i;
+  const title=card.querySelector('.ccard__name');title.textContent=p[[30,29,31,32][i]];
+  card.querySelector('.ccard__eye').textContent=lessons[l][i][1];
+  card.querySelector('.ccard__more').textContent=l==='ru'?'Открыть курс':phrases[l][10];
+ });
+ document.querySelector('#iu-method h2').textContent=p[33];document.querySelectorAll('#iu-method article').forEach((a,i)=>{a.querySelector('h3').textContent=p[34+i];a.querySelector('p').textContent=p[37+i]});
+ document.querySelector('#formats h2').textContent=p[40];document.querySelector('#formats .lead').textContent=p[41];
+ document.querySelectorAll('.iu-price-links a').forEach((e,i)=>e.textContent=p[42+i]);
+ updateProjectDemo();
+}
+studio.querySelectorAll('.iu-demo-choices button').forEach((b,i)=>b.addEventListener('click',()=>{projectIndex=i;updateProjectDemo()}));
+document.querySelector('.gl-hero .gl-more').addEventListener('click',e=>{e.preventDefault();document.querySelector('.gl-video').click()});
+locale.addEventListener('change',showProjects);showProjects();
