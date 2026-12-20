@@ -15,7 +15,7 @@ function mainLang(l){
  document.querySelectorAll('[data-t]').forEach(x=>x.textContent=t[x.dataset.t]);set('#lang-label',t.language);
  set('.top .logo span',p[0]);document.querySelectorAll('.top nav a').forEach(e=>{
   const hash=e.getAttribute('href');
-  if(['#free','#education','#products','#corporate'].includes(hash))e.textContent=({'#free':p[7],'#education':p[10],'#products':p[5],'#corporate':p[6]})[hash];
+  if(['#free','#education','#products','#corporate'].includes(hash))e.textContent=({'#free':p[7],'#education':p[9],'#products':p[5],'#corporate':p[6]})[hash];
   else if(e.classList.contains('burger__cta'))e.textContent=p[8];
  });
  set('.top__cta',p[8]);const badge=document.querySelector('.gl-hero__badge');badge.replaceChildren(node('i'),document.createTextNode(p[0]));
@@ -24,17 +24,17 @@ function mainLang(l){
  document.querySelector('.gl-video').setAttribute('aria-label',p[19]);set('#iu-close', '×');document.querySelector('#iu-close').ariaLabel=p[20];
  document.querySelectorAll('.gl-video__title').forEach(e=>{const h=origText(e);if(l==='ru')e.innerHTML=h;else e.textContent=p[19]});
  document.querySelectorAll('.gl-video__note').forEach(e=>{const h=origText(e);if(l==='ru')e.innerHTML=h;else e.textContent=p[18]});
- set('#education .eyebrow',p[10]);const title=document.querySelector('#education .h2');title.replaceChildren(document.createTextNode(p[1]+' '),node('em',p[2]));
+ set('#education .eyebrow',p[9]);const title=document.querySelector('#education .h2');title.replaceChildren(document.createTextNode(p[1]+' '),node('em',p[2]));
  const lead=document.querySelector('#education .lead');const hlead=origText(lead);if(l==='ru')lead.innerHTML=hlead;else lead.textContent=t.catalogIntro;
  document.querySelectorAll('.iu-track').forEach(e=>{
    const i=+e.dataset.track;const [label,title,desc,result,...program]=lessons[l][i];
    const parent=e.closest('article'), cardTitle=parent.querySelector('h3'), initial=origText(cardTitle);
    if(l==='ru')cardTitle.innerHTML=initial;else cardTitle.textContent=title;
-   parent.querySelector('.ccard__eye').textContent=l==='ru'?p[i<2?12:13]:label;
-   parent.querySelector('.ccard__more').textContent=p[11];parent.querySelector('img').alt='';
-   parent.querySelectorAll('.ccard__facts li').forEach((el,n)=>el.textContent=n===0?p[i<2?21:i===2?22:23]:p[i<2?24:i===2?25:26]);
-   parent.querySelectorAll('.ccard__foot small').forEach(el=>el.textContent=p[27]);
-   const price=parent.querySelector('.ccard__price');const op=origText(price);price.innerHTML=op;if(l!=='ru')price.textContent=price.textContent.replace(/^от\s*/,p[28]+' ');
+   parent.querySelector('.ccard__eye').textContent=l==='ru'?p[i<2?11:12]:label;
+   parent.querySelector('.ccard__more').textContent=p[10];parent.querySelector('img').alt='';
+   parent.querySelectorAll('.ccard__facts li').forEach((el,n)=>el.textContent=n===0?p[i<2?22:i===2?23:24]:p[i<2?25:i===2?26:27]);
+   parent.querySelectorAll('.ccard__foot small').forEach(el=>el.textContent=p[28]);
+   const price=parent.querySelector('.ccard__price');const op=origText(price);price.innerHTML=op;if(l!=='ru')price.textContent=price.textContent.replace(/^от\s*/,p[29]+' ');
    e.querySelector('strong').textContent=t.result;e.querySelector('p').textContent=result;
    e.querySelector('summary').textContent=t.program;e.querySelector('ul').replaceChildren(...program.map(x=>node('li',x)));
  });
@@ -43,7 +43,7 @@ function mainLang(l){
    const sec=document.getElementById(id), dest=sec.querySelector('.iu-alt');
    [...sec.children].forEach(ch=>ch.hidden=ch===dest?l==='ru':l!=='ru');
    if(l==='ru')continue;
-   const heading={free:t.free,corporate:p[14],products:p[15],faq:t.faqTitle,choose:p[15]}[id];
+   const heading={free:t.free,corporate:p[13],products:p[14],faq:t.faqTitle,choose:p[15]}[id];
    const contents=[node('h2',heading,'h2')],target={free:'https://iiuniversitet.ru/free3/',corporate:'https://t.me/pmlebedev_support',products:'?lang=ru#products',choose:'https://t.me/pmlebedev_support'};
    if(id==='free')contents.push(node('p',t.freeIntro,'lead'));
    if(id==='faq')for(let i=1;i<=3;i++){const detail=node('details');detail.append(node('summary',t['q'+i]),node('p',t['a'+i]));contents.push(detail)}
