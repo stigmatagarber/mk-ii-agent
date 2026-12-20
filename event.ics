@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//iiuniversitet//Live//RU
+BEGIN:VEVENT
+UID:event-710@iiuniversitet.ru
+DTSTAMP:20261210T000000Z
+DTSTART:20261217T090000Z
+SUMMARY:Вайбкодинг и ИИ-агенты за вечер. Как 
+ заменить работу людей на ИИ. Что должен у
+ меть каждый сотрудник в 2027 году.
+END:VEVENT
+END:VCALENDAR
