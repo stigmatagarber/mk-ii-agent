@@ -37,7 +37,7 @@ const info={
 const defaultCurrency={ru:'RUB',en:'USD',es:'EUR',de:'EUR'};
 let explicit=false; const param=new URL(location.href).searchParams.get('currency');
 let selected=cc.includes(param)?param:defaultCurrency[lang.value];explicit=cc.includes(param);
-let rate={date:'2026-12-19',rub:{USD:83.4458,EUR:89.3788,GBP:106.3851,SEK:7.88485,KZT:1.79778},live:false};
+let rate={date:'2026-12-19',rub:{USD:83.4458,EUR:89.3788,GBP:106.3851,SEK:7.88485,KZT:0.179778},live:false};
 let loading=true;
 const marks=[...document.querySelectorAll('#education .ccard__price')].map((e,i)=>({e,v:[15990,14990,9990,15990][i],from:i<3}));
 function formatted(v,l){
