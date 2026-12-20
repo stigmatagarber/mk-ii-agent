@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded',()=>{
 const routeMap=new Map([['/kurs/claude/','claude'],['/kurs/codex/','codex'],['/ai_for_scheets/','analytics'],['/kurs/masterskaya/','presentations'],['/free3/','free']]);
 const selector=document.querySelector('#iu-currency');
 function linkCourses(){
+ const foot=document.querySelector('footer .iu-alt p');
+ if(foot){const l=document.documentElement.lang;foot.textContent=({ru:'Уроки и запись на русском.',en:'Lessons and enrollment are in Russian.',es:'Las lecciones y la inscripción están en ruso.',de:'Unterricht und Anmeldung auf Russisch.'})[l]}
  document.querySelectorAll('a[href]').forEach(a=>{
   const u=new URL(a.getAttribute('href'),location.href);
   if(u.origin==='https://iiuniversitet.ru'&&routeMap.has(u.pathname)){
@@ -80,6 +82,8 @@ function linkCourses(){
   if(a.dataset.localizedCourse){
    const q=new URLSearchParams({course:a.dataset.localizedCourse,lang:document.documentElement.lang,currency:selector.value});
    a.href='course.html?'+q+(a.dataset.localAnchor?'#'+a.dataset.localAnchor:'');a.removeAttribute('target');
+   const caption=a.querySelector('.ccard__more');const l=document.documentElement.lang;
+   if(caption&&a.closest('#education'))caption.textContent=({ru:'Открыть курс',en:'View course',es:'Ver curso',de:'Kurs ansehen'})[l];
    if(a.closest('#free .iu-alt')){const l=document.documentElement.lang;a.textContent=({en:'Explore the free course',es:'Ver el curso gratuito',de:'Kostenlosen Kurs ansehen',ru:'Открыть бесплатный курс'})[l]}
   }
  })
