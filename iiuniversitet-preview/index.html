@@ -66,4 +66,24 @@ fetch('https://www.cbr-xml-daily.ru/daily_json.js',{credentials:'omit',referrerP
   rate={date,rub,live:true};
  }).catch(()=>{}).finally(()=>{loading=false;redraw()})
 });
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+const routeMap=new Map([['/kurs/claude/','claude'],['/kurs/codex/','codex'],['/ai_for_scheets/','analytics'],['/kurs/masterskaya/','presentations'],['/free3/','free']]);
+const selector=document.querySelector('#iu-currency');
+function linkCourses(){
+ document.querySelectorAll('a[href]').forEach(a=>{
+  const u=new URL(a.getAttribute('href'),location.href);
+  if(u.origin==='https://iiuniversitet.ru'&&routeMap.has(u.pathname)){
+   a.dataset.localizedCourse=routeMap.get(u.pathname);
+   if(u.hash==='#tariffs')a.dataset.localAnchor='prices';
+  }
+  if(a.dataset.localizedCourse){
+   const q=new URLSearchParams({course:a.dataset.localizedCourse,lang:document.documentElement.lang,currency:selector.value});
+   a.href='course.html?'+q+(a.dataset.localAnchor?'#'+a.dataset.localAnchor:'');a.removeAttribute('target');
+   if(a.closest('#free .iu-alt')){const l=document.documentElement.lang;a.textContent=({en:'Explore the free course',es:'Ver el curso gratuito',de:'Kostenlosen Kurs ansehen',ru:'Открыть бесплатный курс'})[l]}
+  }
+ })
+}
+linkCourses();selector.addEventListener('change',linkCourses);document.querySelector('#lang').addEventListener('change',linkCourses);
+});
 </script></body></html>
