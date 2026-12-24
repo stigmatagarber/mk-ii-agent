@@ -323,6 +323,15 @@ html{scroll-padding-top:72px}
   .hero-copy{max-width:100%}
   .hero-visual{top:26px;bottom:4px}
 }
+
+/* Solid base behind the full-width section to avoid unpainted light tiles while scrolling. */
+html,body,main{background-color:#14120F}
+#who{position:relative;display:block;width:100%;isolation:isolate;overflow:hidden;background-color:#14120F;background-image:linear-gradient(110deg,#3b211c 0%,#211713 22%,#14120F 43%,#14120F 82%,#201d1a 100%);background-repeat:no-repeat;background-size:100% 100%}
+#who>.wrap{position:relative;z-index:1}
+#result,#works,#faq{background-color:#FBFAF7}
+#rules{background-color:#F2EBE3}
+#format{background-color:#F4F4F1}
+header{background-color:#fff}
 </style>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
