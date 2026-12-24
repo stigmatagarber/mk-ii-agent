@@ -45,34 +45,100 @@ dialog{border:none;border-radius:24px;padding:30px;background:var(--paper);color
 @media(max-width:1180px){.floating-gift{right:16px;bottom:22px}}
 @media(max-width:760px){.floating-gift{right:12px;bottom:calc(78px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.floating-gift .qr-hang,.floating-gift .qr-hang:before,.floating-gift .qr-hang:after,.floating-gift:not([open]) summary{animation:none!important}}
+
+/* Revision: reference landing composition, with the university's light editorial style. */
+.hero{padding:0;background:linear-gradient(108deg,#f3f3ef 0,#e9e9e1 60%,#deded6 100%);overflow:hidden}
+.hero-grid{position:relative;grid-template-columns:1.04fr .96fr;gap:0;min-height:475px}
+.hero-copy{position:relative;z-index:2;padding:35px 0 41px;max-width:660px}
+.hero h1{font-size:clamp(64px,6.45vw,102px);margin:18px 0 14px;line-height:.96}
+.hero-sub{font-size:clamp(27px,2.4vw,36px);margin-bottom:13px}
+.hero .lead{max-width:580px;font-size:18px;margin:12px 0}
+.hero .actions{margin-top:22px}
+.hero-visual{position:absolute;inset:0 0 0 49%;height:100%;min-height:0;max-height:none;align-self:stretch;border-radius:0;background:none;overflow:visible}
+.hero-visual>img{width:100%;height:100%;object-position:center 25%;object-fit:cover;mask-image:linear-gradient(90deg,transparent 0%,#000 29%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 29%)}
+.visual-title{bottom:22px;left:auto;right:13px;background:#faf9f2ba;padding:11px 16px;border-radius:12px;box-shadow:none}
+.visual-title strong{font-size:18px}.visual-title span,.visual-title small{font-size:12px}
+.visual-stamp{right:12px;top:22px}
+.hero-strip{margin-top:0;padding:19px 0 21px;border-top:1px solid #c9cac0;gap:13px}
+.hero-strip div{display:flex;align-items:center;gap:10px;padding:0 10px 0 0;min-width:0}
+.hero-strip .feature-icon{font:26px/1 var(--head);font-style:normal;color:#ac9171;width:36px;min-width:36px;text-align:center;border:1px solid #c9bdab;border-radius:11px;height:36px;display:grid;place-items:center}
+.hero-strip span{display:grid;gap:4px;line-height:1.2}
+.hero-strip strong{font:700 16px/1.18 var(--body);color:var(--ink)}.hero-strip small{font-size:13px;color:var(--muted)}
+#who{background:var(--paper)}
+#who .heading-row h2{max-width:700px}
+.who-layout{display:grid;grid-template-columns:1.6fr .75fr;gap:40px;align-items:stretch}
+#who .pain-grid{display:block;border-top:1px solid #d5d4cb}
+#who .pain{border:0;border-bottom:1px solid #d5d4cb;border-radius:0;background:transparent;padding:16px 0;min-height:0;display:grid;grid-template-columns:26px 1fr;gap:15px;align-items:center}
+#who .pain .check{width:24px;height:24px;font-size:13px;background:#e8e4d7;color:#373a32}
+#who .pain p{font-size:18px;line-height:1.45}
+.who-note{position:relative;padding:26px 26px 25px;background:radial-gradient(ellipse at 85% 0%,#eee5bd,#f5f0d7 55%,#f1ead0);border:1px solid #dfd6b7;border-radius:24px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden}
+.who-note img{height:96px;width:98px;object-fit:contain;align-self:flex-end;margin-bottom:12px}
+.who-note h3{font:40px/1.08 var(--head);margin:0}
+.who-note p{font-size:16px;color:#686352;margin:12px 0 24px}
+#result{background:#e7e9e5}
+#result .outcomes>div{border-color:#cdd0c7}
+#result .outcomes>div>span{color:#947c57}
+#result .outcomes p{color:#666b62}
+#result .plan{background:#fffdf6;border:1px solid #d6d5c7;box-shadow:0 12px 32px #786c4c0a}
+#result .steps{border-color:#cdd0c7}
+#result .steps>span{color:#686c62}
+#result .steps li{background:#faf9f3;border-color:#cfd1c5;color:#33372d}
+#result .steps li:last-child{background:var(--yellow);border-color:#d5c97c}
+#program{background:radial-gradient(ellipse at 100% 0%,#544232 0%,#33332c 32%,#252723 72%);color:#f9f6ec}
+#program .heading-row{display:block;max-width:950px}
+#program .heading-row p{margin:14px 0 0;max-width:800px}
+#program .program-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#program #lessons{display:contents}
+#program .lesson{display:flex;flex-direction:column;gap:16px;min-height:340px;padding:22px 23px;background:#ffffff0b;border:1px solid #bcb39e30;border-radius:22px;color:#faf8f2}
+#program .lesson-visual{min-height:118px;height:118px;width:130px;padding:0;background:radial-gradient(ellipse,#c3ad7533,transparent 70%);border-radius:0;justify-content:flex-start}
+#program .lesson-visual img{height:114px;width:120px;object-fit:contain;filter:drop-shadow(0 6px 10px #0004)}
+#program .lesson-body{flex:1}
+#program .lesson .eyebrow{color:#d8c39b}
+#program .lesson h3{font-size:21px;color:#faf8f2}
+#program .lesson p{color:#ddd9ce}
+#program .lesson-detail{border-color:#e4dcc22e}
+#program .lesson-detail summary{color:#f5e1a3}
+#program .lesson-detail p{color:#f0e5c7}
+#program .gift{grid-column:span 2;margin:0;background:linear-gradient(135deg,#fcf3c4,#e9dd9e);border-color:#d8cb93;color:#292821;align-items:center;padding:30px}
+#program .gift img{width:110px;height:120px}
+#program .gift h3{font:35px/1.1 var(--head)}
+#program .gift .eyebrow{color:#756444}
+#program .gift p{color:#615e48}
+#program .gift .btn{display:none}
+.program-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:27px;border-top:1px solid #ffffff27;padding-top:24px}
+.program-foot p{max-width:620px;margin:0;color:#d9d5c9}
+@media(min-width:1181px) and (max-width:1640px){.wrap{width:min(1200px,calc(100% - 286px));margin-left:max(38px,calc((100% - 1460px)/2 + 60px));margin-right:auto}}
+@media(max-width:1050px){.hero-grid{min-height:460px}.hero h1{font-size:clamp(61px,7vw,87px)}.hero-strip strong{font-size:15px}.hero-strip small{font-size:12px}.who-layout{gap:20px}.hero .lead{font-size:17px}}
+@media(max-width:900px){#program .program-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{max-width:100%}.hero .actions .btn{font-size:14px;padding:14px 19px}.hero-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.hero-strip div:nth-child(2){border:0}}
+@media(max-width:760px){.hero{padding:18px 0 0}.hero-grid{display:flex;flex-direction:column;min-height:0;gap:8px;align-items:stretch}.hero-copy{max-width:none;padding:10px 0 14px}.hero h1{font-size:clamp(51px,12.4vw,83px);margin:15px 0 12px}.hero-sub{font-size:29px}.hero .lead{font-size:17px}.hero .actions .btn{font-size:16px;padding:15px 20px}.hero-visual{position:relative;inset:auto;min-height:0;height:auto;aspect-ratio:1.15;overflow:hidden;border-radius:20px}.hero-visual>img{mask-image:none;-webkit-mask-image:none;object-position:center 21%}.visual-title{bottom:12px;right:12px}.visual-stamp{top:12px;right:12px}.hero-strip{padding:18px 0}.hero-strip div{gap:8px;padding:0 6px 0 0}.hero-strip .feature-icon{width:30px;height:30px;min-width:30px;font-size:23px}.hero-strip strong{font-size:14px}.hero-strip small{font-size:11px}.who-layout{grid-template-columns:1fr;gap:22px}#who .pain p{font-size:17px}.who-note{padding:22px}.who-note img{position:absolute;right:18px;top:18px;width:68px;height:75px}.who-note h3{max-width:75%;font-size:34px}.who-note p{max-width:78%}.who-note .btn{width:100%}#program .program-cards{grid-template-columns:1fr;gap:12px}#program .lesson{min-height:0;display:grid;grid-template-columns:82px 1fr;gap:12px;padding:18px}#program .lesson-visual{width:82px;height:90px;min-height:90px}#program .lesson-visual img{height:90px;width:82px}#program .lesson h3{font-size:19px}#program .gift{grid-column:1;display:grid;grid-template-columns:68px 1fr;gap:16px;padding:20px}#program .gift img{width:68px;height:85px}#program .gift h3{font-size:28px}.program-foot{display:block}.program-foot .btn{width:100%;margin-top:20px}}
+@media(max-width:365px){#program .lesson{grid-template-columns:64px 1fr;padding:14px;gap:10px}#program .lesson-visual,#program .lesson-visual img{width:64px;height:78px;min-height:78px}.hero h1{font-size:48px}}
 </style>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap header-inner"><a class="brand" href="https://iiuniversitet.ru/"><img src="https://iiuniversitet.ru/_astro/logo-iu.64LTzOim.png" alt="" width="34"><span><strong>iiuniversitet</strong><small>Центр обучения нейросетям</small></span></a><nav aria-label="Навигация по курсу"><a href="#result">Результаты</a><a href="#program">Программа</a><a href="#format">Формат</a><a href="#faq">Вопросы</a></nav><button class="btn primary compact" data-start>Начать бесплатно</button></div></header>
 <main id="main">
 <section class="hero"><div class="wrap hero-grid">
-<div class="hero-copy"><div class="pill"><span class="dot"></span> Бесплатный курс «Путь в ИИ»</div>
+<div class="hero-copy"><div class="pill"><span class="dot"></span> Бесплатный практический курс</div>
 <h1>Нейросети<br>от А до Я</h1>
 <p class="hero-sub">От первого запроса<br>до своей системы работы с ИИ</p>
 <p class="lead">Разберитесь, какие нейросети подходят именно вам, научитесь ставить им задачи и составьте личный план внедрения ИИ в работу.</p>
 <div class="actions"><button class="btn primary" data-start>Начать обучение бесплатно</button><a class="btn outline" href="#program">Смотреть программу</a></div>
-<div class="hero-facts"><span>10 видеоуроков</span><span>Старт после регистрации</span><span>Без программирования</span></div>
+
 </div>
 <div class="hero-visual"><img src="https://iiuniversitet.ru/kurs/claude2/img/hero.jpg?v=3" alt="Павел Лебедев с ноутбуком" fetchpriority="high"><div class="visual-title"><small>Автор курса</small><strong>Павел Лебедев</strong><span>Изучает ИИ с 2011 года</span></div><div class="visual-stamp"><span>14</span><div>дней<br>доступа</div></div></div>
-</div><div class="wrap hero-strip"><div><strong>0 руб.</strong><span>Полная программа бесплатно</span></div><div><strong>10</strong><span>Уроков с практикой</span></div><div><strong>PDF</strong><span>Рабочие тетради</span></div><div><strong>+2</strong><span>Книга и сертификат</span></div></div></section>
+</div><div class="wrap hero-strip"><div><i class="feature-icon" aria-hidden="true">01</i><span><strong>10 видеоуроков</strong><small>Без программирования</small></span></div><div><i class="feature-icon" aria-hidden="true">✓</i><span><strong>Практика</strong><small>Задания и PDF-тетради</small></span></div><div><i class="feature-icon" aria-hidden="true">14</i><span><strong>Доступ на 14 дней</strong><small>После регистрации</small></span></div><div><i class="feature-icon" aria-hidden="true">0</i><span><strong>Бесплатно</strong><small>Книга и сертификат в конце</small></span></div></div></section>
 
 
 <section class="section white" id="who"><div class="wrap"><div class="eyebrow">С чего начать</div><div class="heading-row"><h2>Этот курс для вас,<br>если вы узнаёте себя</h2><p>Для специалистов, руководителей и предпринимателей, которые хотят применять ИИ не ради экспериментов, а в повседневных делах.</p></div>
-<div class="pain-grid">
+<div class="who-layout"><div class="pain-grid">
 <div class="pain"><span class="check">✓</span><p>Нейросетей столько, что неясно, какие выбрать для своей работы.</p></div>
 <div class="pain"><span class="check">✓</span><p>Пользуюсь ChatGPT, но ответы слишком общие и требуют переделок.</p></div>
 <div class="pain"><span class="check">✓</span><p>Трачу часы на тексты, таблицы и повторяющиеся задачи.</p></div>
 <div class="pain"><span class="check">✓</span><p>Слышу про скиллы, ассистентов и вайбкодинг, но пока не понимаю разницу.</p></div>
 <div class="pain"><span class="check">✓</span><p>Не знаю, как начать пользоваться нужными сервисами без лишних затрат.</p></div>
-<div class="pain yellow"><strong>Не нужно знать код.</strong><p>Начните с задачи, которую вы уже решаете каждый день.</p><button class="text-btn" data-start>Попробовать бесплатно</button></div>
-</div></div></section>
+</div><aside class="who-note"><img src="https://iiuniversitet.ru/free3/img/cifra-01.webp" alt="" loading="lazy"><div class="eyebrow">Ваш первый шаг</div><h3>Не нужно знать код.</h3><p>Начните с задачи, которую вы уже решаете каждый день.</p><button class="btn primary" data-start>Попробовать бесплатно</button></aside></div></div></section>
 
-<section class="section dark" id="result"><div class="wrap"><div class="eyebrow">Что получится в конце</div><div class="heading-row"><h2>Не просто знания.<br>Ваш план внедрения ИИ</h2><p>Применяйте каждый урок к своей работе, чтобы на выходе было понятно, с чего начать и что делать дальше.</p></div>
+<section class="section white" id="result"><div class="wrap"><div class="eyebrow">Что получится в конце</div><div class="heading-row"><h2>Не просто знания.<br>Ваш план внедрения ИИ</h2><p>Применяйте каждый урок к своей работе, чтобы на выходе было понятно, с чего начать и что делать дальше.</p></div>
 <div class="result-grid"><div class="outcomes">
 <div><span>01</span><div><h3>Личный набор нейросетей</h3><p>Выберете 2–3 инструмента под конкретные задачи.</p></div></div>
 <div><span>02</span><div><h3>Готовый рабочий запрос</h3><p>Сформулируете роль, задачу, формат ответа и контекст.</p></div></div>
@@ -85,8 +151,8 @@ dialog{border:none;border-radius:24px;padding:30px;background:var(--paper);color
 <div class="steps"><span>Система из урока 9</span><ol><li>Рутина</li><li>Мечта</li><li>Насмотренность</li><li>Намерение</li><li>Действие</li><li>Система</li></ol></div>
 </div></section>
 
-<section class="section" id="program"><div class="wrap"><div class="eyebrow">Программа курса</div><div class="heading-row"><h2>10 уроков.<br>От знакомства до практики</h2><p>Короткие видео, рабочие тетради и задания помогут собирать знания в единую систему. Откройте карточку, чтобы увидеть содержание.</p></div><div class="lesson-grid" id="lessons"></div>
-<div class="gift"><img src="https://iiuniversitet.ru/free3/img/cifra-podarok.webp" alt="" loading="lazy"><div><div class="eyebrow">В конце курса</div><h3>Книга и сертификат</h3><p>Завершите программу, выполните задания и получите электронный сертификат, а также книгу «Нейросети. Как обрести профессию будущего».</p></div><button class="btn primary" data-start>Начать бесплатно</button></div></div></section>
+<section class="section dark" id="program"><div class="wrap"><div class="eyebrow">Программа курса</div><div class="heading-row"><h2>За 10 уроков соберёте<br>личный план работы с ИИ</h2><p>Каждый урок заканчивается практическим заданием. В карточках видно, что вы изучите и какой результат получите.</p></div><div class="program-cards"><div class="lesson-grid" id="lessons"></div>
+<div class="gift"><img src="https://iiuniversitet.ru/free3/img/cifra-podarok.webp" alt="" loading="lazy"><div><div class="eyebrow">Заключение</div><h3>Ваш план, книга и сертификат</h3><p>Завершите программу, выполните задания и получите электронный сертификат, а также книгу «Нейросети. Как обрести профессию будущего».</p></div><button class="btn primary" data-start>Начать бесплатно</button></div></div><div class="program-foot"><p>Учитесь на собственных задачах, шаг за шагом. Все 10 уроков доступны бесплатно.</p><button class="btn primary" data-start>Начать обучение бесплатно</button></div></div></section>
 
 <section class="section white gallery" id="works"><div class="wrap"><div class="eyebrow">Практика студентов</div><div class="heading-row"><h2>Посмотрите, что<br>создают участники</h2><p>Примеры работ с действующей страницы курса. Визуал, иллюстрации и дизайн после знакомства с инструментами.</p></div><div class="gallery-grid" id="gallery"></div></div></section>
 <section class="section soft" id="rules"><div class="wrap"><div class="eyebrow">Безопасность</div><div class="heading-row"><h2>ИИ помогает.<br>Вы принимаете решения</h2><p>Четыре принципа, которые пригодятся с первого занятия. В последнем уроке разберём их подробнее.</p></div><div class="rules-grid"><article><div class="rule-icon">01</div><h3>Данные</h3><p>Удаляйте персональные сведения, реквизиты и коммерческую тайну перед загрузкой учебных материалов.</p></article><article><div class="rule-icon">02</div><h3>Проверка</h3><p>Сверяйте важные ответы, цифры и источники, даже если ИИ звучит убедительно.</p></article><article><div class="rule-icon">03</div><h3>Аккаунты</h3><p>Используйте собственные учётные записи и проверяйте условия сервиса.</p></article><article><div class="rule-icon">04</div><h3>Дипфейки</h3><p>Перепроверяйте подозрительные просьбы и информацию через знакомые каналы связи.</p></article></div></div></section>
