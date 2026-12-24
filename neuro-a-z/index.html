@@ -290,6 +290,39 @@ html{scroll-padding-top:72px}
 .final-grid{padding-bottom:clamp(64px,7vw,100px)}
 @media(max-width:900px){#who .heading-row h2{font-size:clamp(31px,4.9vw,54px);white-space:normal}}
 @media(max-width:760px){.section{padding-block:34px}.heading-row{margin-bottom:18px}.eyebrow{margin-bottom:8px}#who{padding-top:26px;padding-bottom:30px}#who .heading-row{margin-bottom:14px}#who .heading-row h2{font-size:clamp(30px,8.5vw,47px);white-space:normal}#who .pain{padding-block:11px}.who-foot{margin-top:18px}#result .steps{margin-top:16px}#program .program-cards{gap:12px}.program-foot{margin-top:16px;padding-top:16px}.partners{margin-top:16px;padding-top:16px}.questions details{padding-block:13px}.final{padding-block:34px}.final-grid{padding-bottom:76px}}
+
+/* Match the approved first-screen proportions from the screenshot; preserve dark palette. */
+@media(min-width:1451px){
+  .wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+  .header-inner{height:74px}
+  header .brand img{height:38px;width:34px}
+  header .brand strong{font-size:23px}
+  header .brand small{font-size:12px}
+  header .btn{min-height:44px;padding-inline:24px;font-size:15px}
+  nav{margin-left:0;gap:26px}
+  .hero-grid{min-height:686px}
+  .hero-copy{max-width:620px;padding:38px 0 42px;align-self:center}
+  .hero h1{font-size:clamp(94px,6.1vw,113px);margin:14px 0 26px}
+  .hero .lead{font-size:20px;max-width:570px;line-height:1.55}
+  .hero .actions{margin-top:30px}
+  .hero-visual{inset:36px 0 10px auto;width:44%;height:auto;max-height:none}
+  .hero-visual>img:first-child{object-position:center top}
+  .hero-visual>.hero-mascot{width:178px;height:178px;right:-5px;bottom:15px}
+  .hero-strip{padding-block:23px 26px}
+}
+@media(min-width:1451px) and (max-width:1640px){
+  .wrap{width:min(1200px,calc(100% - 430px));margin-inline:auto}
+  .hero-grid{min-height:620px}
+  .hero h1{font-size:clamp(77px,5.75vw,94px)}
+  .hero-copy{max-width:49%}
+  .hero .actions{width:100%;max-width:100%}
+  .hero-visual{width:46%;top:32px}
+}
+@media(min-width:1181px) and (max-width:1450px){
+  .hero-grid{min-height:clamp(525px,41vw,590px)}
+  .hero-copy{max-width:100%}
+  .hero-visual{top:26px;bottom:4px}
+}
 </style>
 </head><body>
 <a class="skip" href="#main">К содержанию</a>
